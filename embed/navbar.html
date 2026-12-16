@@ -1,0 +1,306 @@
+<!-- ==========================================================================
+     SUPERVITY NAVBAR — markup (light theme megamenu)
+
+     Pairs with assets/css/navbar.css and assets/js/navbar.js.
+     Self-contained: all classes are prefixed .svnb, nothing leaks.
+
+     Embedding
+       Static site : link navbar.css in <head>, paste this markup right after
+                     <div class="sv">, and add navbar.js before </body>
+       Webflow     : paste the generated single-file embed (embed/navbar-embed.html,
+                     style + markup + script in one block) into a Webflow Embed,
+                     placed at the top of the page or inside a component.
+
+     Editing
+       - top-level links:        .svnb-nav > .svnb-item
+       - dropdown trigger:       <button data-svnb-item="KEY" aria-expanded="false"
+                                 aria-controls="svnb-p-KEY">  (KEY = panel key)
+       - dropdown panel:         <div class="svnb-panel" id="svnb-p-KEY"
+                                 data-svnb-panel="KEY" hidden>
+       - panel columns:          .svnb-col (equal share of the width; the last
+                                 column carries the promo tile)
+       - mobile accordion:       <button data-svnb-mob-btn="KEY"> + <div
+                                 class="svnb-mob-sec" data-svnb-mob-sec="KEY" hidden>
+       Paths are root-relative ("/products/") so the same block works on every
+       page; on the static-site pages they are rewritten to relative paths.
+     ========================================================================== -->
+<div class="svnb" data-svnb>
+  <div class="svnb-bar">
+    <div class="svnb-in">
+      <a class="svnb-logo" href="/" aria-label="Supervity home">
+        <img src="assets/img/supervity-logo.png" alt="Supervity" width="106" height="28" />
+      </a>
+
+      <nav class="svnb-nav" aria-label="Main">
+        <button class="svnb-item" type="button" data-svnb-item="dimension" aria-expanded="false" aria-controls="svnb-p-dimension">AI Dimension<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <button class="svnb-item" type="button" data-svnb-item="products" aria-expanded="false" aria-controls="svnb-p-products">Products<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <button class="svnb-item" type="button" data-svnb-item="industries" aria-expanded="false" aria-controls="svnb-p-industries">Industries<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <button class="svnb-item" type="button" data-svnb-item="why" aria-expanded="false" aria-controls="svnb-p-why">Why Supervity<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <a class="svnb-item" href="/customers/">Customers</a>
+        <a class="svnb-item" href="/pricing/">Pricing</a>
+
+        <button class="svnb-item" type="button" data-svnb-item="resources" aria-expanded="false" aria-controls="svnb-p-resources">Resources<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </nav>
+
+      <div class="svnb-right">
+        <a class="svnb-cta" href="/book-a-demo/">Book a workshop</a>
+        <button class="svnb-burger" type="button" data-svnb-burger aria-label="Open menu" aria-expanded="false" aria-controls="svnb-mob">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------------------------------------------------------------- panels -->
+  <div class="svnb-panels">
+    <!-- AI Dimension: 3 equal columns -->
+    <div class="svnb-panel" id="svnb-p-dimension" data-svnb-panel="dimension" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col">
+          <p class="svnb-gl">Supervity AI Dimension</p>
+          <a class="svnb-f" href="/ai-dimension/">
+            <span class="svnb-fh"><b>Overview</b><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="svnb-fd">The system of execution for sovereign enterprises</span>
+          </a>
+          <div class="svnb-list">
+            <a href="/ai-dimension/#tour">Product tour</a>
+            <a href="/ai-dimension/auto-graph/">The Auto Graph</a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Build and connect</p>
+          <div class="svnb-list">
+            <a href="/ai-dimension/works-with/">Works with <small>SAP, Oracle, Workday, Databricks, Snowflake and others</small></a>
+            <a href="/trust/">Trust Center</a>
+            <a href="/developers/">Developers</a>
+          </div>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/ai-dimension/#tour">
+            <span class="svnb-tile-k">Product tour</span>
+            <span class="svnb-tile-t">See the AI Dimension at work</span>
+            <span class="svnb-tile-d">Auto Workbench, Auto Policies, the Auto Graph and the console.</span>
+            <span class="svnb-tile-l">Take the tour <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products: 3 equal columns -->
+    <div class="svnb-panel" id="svnb-p-products" data-svnb-panel="products" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Sovereign Auto Apps</p>
+          <div class="svnb-list">
+            <a href="/products/order-to-cash/">Order-to-Cash</a>
+            <a href="/products/procure-to-pay/">Procure-to-Pay</a>
+            <a href="/products/supply-chain/">Supply Chain</a>
+            <a href="/products/finance/">Finance</a>
+            <a href="/products/hr/">HR</a>
+            <a href="/products/it/">IT</a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Sovereign Code Factory</p>
+          <a class="svnb-f" href="/products/auto-code/">
+            <span class="svnb-fh"><b>Auto Code</b><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="svnb-fd">Build, extend and modernize AI-native apps on your infrastructure</span>
+          </a>
+          <div class="svnb-list">
+            <a href="/products/">All Auto Apps <small>Auto Apps by department</small></a>
+          </div>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/products/">
+            <span class="svnb-tile-k">Auto Apps</span>
+            <span class="svnb-tile-t">One department at a time</span>
+            <span class="svnb-tile-d">Start with a single Auto App in P2P, O2C or Finance and add blocks as they pay back.</span>
+            <span class="svnb-tile-l">All Auto Apps <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Industries: 3 equal columns -->
+    <div class="svnb-panel" id="svnb-p-industries" data-svnb-panel="industries" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Sovereign industries</p>
+          <div class="svnb-list">
+            <a href="/industries/defense-government/">Defense and Government</a>
+            <a href="/industries/energy-utilities/">Energy and Utilities</a>
+            <a href="/industries/financial-services/">Financial Services</a>
+            <a href="/industries/manufacturing/">Manufacturing</a>
+            <a href="/industries/pharma-life-sciences/">Pharma and Life Sciences</a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Core industries</p>
+          <div class="svnb-list">
+            <a href="/industries/building-materials/">Building Materials</a>
+            <a href="/industries/consumer-goods-retail/">Consumer Goods and Retail</a>
+            <a href="/industries/real-estate-infrastructure/">Real Estate and Infrastructure</a>
+          </div>
+          <div class="svnb-sep"></div>
+          <a class="svnb-more" href="/industries/">
+            <span>All industries</span><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/industries/">
+            <span class="svnb-tile-k">Industries</span>
+            <span class="svnb-tile-t">Deployed where sovereignty matters</span>
+            <span class="svnb-tile-d">Government, energy, financial services, manufacturing and core industries.</span>
+            <span class="svnb-tile-l">All industries <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Supervity: 3 equal columns -->
+    <div class="svnb-panel" id="svnb-p-why" data-svnb-panel="why" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Why Supervity</p>
+          <a class="svnb-f" href="/why-owned-ai/">
+            <span class="svnb-fh"><b>Why owned AI</b><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="svnb-fd">Deployment on infrastructure and models you choose</span>
+          </a>
+          <div class="svnb-list">
+            <a href="/compare/">Compare <small>Palantir, Celonis, data platforms and building your own</small></a>
+            <a href="/autopilot/">AutoPilot <small>First department live in about 90 days</small></a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">For leaders</p>
+          <div class="svnb-list">
+            <a href="/leaders/">CIO, CTO and CAIO</a>
+            <a href="/leaders/">CFO</a>
+            <a href="/leaders/">COO</a>
+            <a href="/leaders/">CEO</a>
+          </div>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/book-a-demo/">
+            <span class="svnb-tile-k">ROI workshop</span>
+            <span class="svnb-tile-t">Size your first department</span>
+            <span class="svnb-tile-d">A working session with your IT, finance and operations leads.</span>
+            <span class="svnb-tile-l">Book a workshop <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resources: 3 equal columns -->
+    <div class="svnb-panel" id="svnb-p-resources" data-svnb-panel="resources" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Resources</p>
+          <a class="svnb-f" href="/manifesto/">
+            <span class="svnb-fh"><b>The self-improving enterprise</b><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="svnb-fd">Our point of view</span>
+          </a>
+          <div class="svnb-list">
+            <a href="/assessment/">Find your AI maturity level <small>Six questions, about 10 minutes</small></a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Company</p>
+          <div class="svnb-list">
+            <a href="/about/">About</a>
+            <a href="/about/#partners">Partners</a>
+            <a href="/about/#careers">Careers</a>
+            <a href="/about/#news">Newsroom</a>
+          </div>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/assessment/">
+            <span class="svnb-tile-k">Assessment</span>
+            <span class="svnb-tile-t">Find your AI maturity level</span>
+            <span class="svnb-tile-d">Six questions, about 10 minutes, a tailored read-out at the end.</span>
+            <span class="svnb-tile-l">Start the assessment <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------ mobile drawer -->
+  <div class="svnb-scrim" data-svnb-scrim></div>
+  <div class="svnb-mob" id="svnb-mob">
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="dimension" aria-expanded="false" aria-controls="svnb-m-dimension">AI Dimension<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-dimension" data-svnb-mob-sec="dimension" hidden>
+      <p class="svnb-mob-gl">Supervity AI Dimension</p>
+      <a href="/ai-dimension/">Overview</a>
+      <a href="/ai-dimension/#tour">Product tour</a>
+      <a href="/ai-dimension/auto-graph/">The Auto Graph</a>
+      <p class="svnb-mob-gl">Build and connect</p>
+      <a href="/ai-dimension/works-with/">Works with</a>
+      <a href="/trust/">Trust Center</a>
+      <a href="/developers/">Developers</a>
+    </div>
+
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="products" aria-expanded="false" aria-controls="svnb-m-products">Products<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-products" data-svnb-mob-sec="products" hidden>
+      <p class="svnb-mob-gl">Sovereign Auto Apps</p>
+      <a href="/products/order-to-cash/">Order-to-Cash</a>
+      <a href="/products/procure-to-pay/">Procure-to-Pay</a>
+      <a href="/products/supply-chain/">Supply Chain</a>
+      <a href="/products/finance/">Finance</a>
+      <a href="/products/hr/">HR</a>
+      <a href="/products/it/">IT</a>
+      <p class="svnb-mob-gl">Sovereign Code Factory</p>
+      <a href="/products/auto-code/">Auto Code</a>
+      <a href="/products/">All Auto Apps</a>
+    </div>
+
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="industries" aria-expanded="false" aria-controls="svnb-m-industries">Industries<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-industries" data-svnb-mob-sec="industries" hidden>
+      <p class="svnb-mob-gl">Sovereign industries</p>
+      <a href="/industries/defense-government/">Defense and Government</a>
+      <a href="/industries/energy-utilities/">Energy and Utilities</a>
+      <a href="/industries/financial-services/">Financial Services</a>
+      <a href="/industries/manufacturing/">Manufacturing</a>
+      <a href="/industries/pharma-life-sciences/">Pharma and Life Sciences</a>
+      <p class="svnb-mob-gl">Core industries</p>
+      <a href="/industries/building-materials/">Building Materials</a>
+      <a href="/industries/consumer-goods-retail/">Consumer Goods and Retail</a>
+      <a href="/industries/real-estate-infrastructure/">Real Estate and Infrastructure</a>
+      <a href="/industries/">All industries</a>
+    </div>
+
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="why" aria-expanded="false" aria-controls="svnb-m-why">Why Supervity<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-why" data-svnb-mob-sec="why" hidden>
+      <p class="svnb-mob-gl">Why Supervity</p>
+      <a href="/why-owned-ai/">Why owned AI</a>
+      <a href="/compare/">Compare</a>
+      <a href="/autopilot/">AutoPilot</a>
+      <p class="svnb-mob-gl">For leaders</p>
+      <a href="/leaders/">CIO, CTO and CAIO</a>
+      <a href="/leaders/">CFO</a>
+      <a href="/leaders/">COO</a>
+      <a href="/leaders/">CEO</a>
+    </div>
+
+    <a class="svnb-mob-link" href="/customers/">Customers</a>
+    <a class="svnb-mob-link" href="/pricing/">Pricing</a>
+
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="resources" aria-expanded="false" aria-controls="svnb-m-resources">Resources<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-resources" data-svnb-mob-sec="resources" hidden>
+      <p class="svnb-mob-gl">Resources</p>
+      <a href="/manifesto/">The self-improving enterprise</a>
+      <a href="/assessment/">Find your AI maturity level</a>
+      <p class="svnb-mob-gl">Company</p>
+      <a href="/about/">About</a>
+      <a href="/about/#partners">Partners</a>
+      <a href="/about/#careers">Careers</a>
+      <a href="/about/#news">Newsroom</a>
+    </div>
+
+    <a class="svnb-mob-cta" href="/book-a-demo/">Book a workshop</a>
+  </div>
+</div>

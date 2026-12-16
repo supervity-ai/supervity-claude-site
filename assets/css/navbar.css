@@ -1,0 +1,573 @@
+/* ==========================================================================
+   Supervity navbar — light theme, megamenu layout
+
+   Self-contained: every rule is scoped under .svnb so it can be dropped into
+   Webflow (or any page) without touching existing styles.
+
+   Structure
+     .svnb                    sticky root (bar + panels + mobile drawer)
+       .svnb-bar              the 64px bar: logo | links | CTA + burger
+       .svnb-panels           megamenu, one .svnb-panel per dropdown, dropped to
+                              the bottom edge of the bar like a sheet
+       .svnb-mob              mobile drawer (accordions)
+       .svnb-scrim            dim layer behind the mobile drawer
+
+   Colours are the site's original nav theme: white bar (#FFFFFF) with
+   rgba(255,255,255,.86) + blur over content, #E4E7EE hairlines, #2A2D36 links,
+   #141A42 CTA, #141A42 headings, #5E6373 body, #8A90A2 group labels,
+   #4F5FE0 accents, #F4F5FF hover.
+   ========================================================================== */
+
+.svnb {
+  --svnb-bg: #ffffff;
+  --svnb-ink: #2a2d36;
+  --svnb-ink-strong: #141a42;
+  --svnb-body: #5e6373;
+  --svnb-mut: #5e6373;
+  --svnb-dim: #8a90a2;
+  --svnb-line: #e4e7ee;
+  --svnb-line-2: #eef0f5;
+  --svnb-hover: #eef0fb;
+  --svnb-cta: #141a42;
+  --svnb-cta-h: #262e66;
+  --svnb-accent: #4f5fe0;
+  --svnb-font:
+    "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --svnb-display: "Funnel Display", "Geologica", system-ui, sans-serif;
+  --svnb-h: 68px;
+  --svnb-max: 1360px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  /* NB: no backdrop-filter here. A filter on the root would make it a containing
+     block for the position: fixed mobile drawer below. The blur lives on the bar. */
+  background: transparent;
+  color: var(--svnb-ink);
+  font-family: var(--svnb-font);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  width: 100%;
+  isolation: isolate;
+}
+.svnb *,
+.svnb *::before,
+.svnb *::after {
+  box-sizing: border-box;
+}
+.svnb a {
+  text-decoration: none;
+  color: inherit;
+}
+.svnb button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.svnb svg {
+  display: block;
+}
+.svnb :focus-visible {
+  outline: 2px solid var(--svnb-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ bar */
+.svnb-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--svnb-h);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--svnb-line);
+}
+.svnb-in {
+  width: 100%;
+  max-width: var(--svnb-max);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.4vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  height: 100%;
+}
+.svnb-logo {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.svnb-logo img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+.svnb-logo:hover {
+  opacity: 0.86;
+}
+
+/* top-level links: the site's original pill buttons (40px, 10px radius) */
+.svnb-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-left: clamp(4px, 1.2vw, 18px);
+}
+.svnb-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--svnb-ink);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.svnb-item:hover {
+  background: var(--svnb-hover);
+  color: var(--svnb-ink-strong);
+}
+.svnb-item.is-open {
+  background: transparent;
+  color: var(--svnb-ink-strong);
+}
+.svnb-item.is-open::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -15px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--svnb-accent);
+}
+.svnb-caret {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.75, 0.2, 1),
+    opacity 0.15s ease;
+}
+.svnb-item.is-open .svnb-caret {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.svnb-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex: none;
+}
+.svnb .svnb-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--svnb-cta);
+  color: #ffffff;
+  font-family: var(--svnb-font);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.svnb .svnb-cta:hover {
+  background: var(--svnb-cta-h);
+  color: #ffffff;
+}
+
+.svnb-burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--svnb-line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--svnb-ink-strong);
+}
+.svnb-burger:hover {
+  background: #f7f8fc;
+}
+.svnb-burger svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ------------------------------------------------------------------ megamenu */
+.svnb-panels {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--svnb-line);
+  box-shadow: 0 26px 60px -24px rgba(20, 26, 66, 0.22);
+}
+.svnb-panel[hidden] {
+  display: none;
+}
+.svnb-grid {
+  width: 100%;
+  max-width: var(--svnb-max);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.4vw, 32px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+.svnb-col {
+  padding: 26px 32px 30px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--svnb-line-2);
+}
+.svnb-col:first-child {
+  padding-left: 0;
+}
+.svnb-col:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.svnb-gl {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--svnb-dim);
+  margin: 0 0 12px;
+}
+
+/* featured link: title + arrow, one-line description underneath */
+.svnb-f {
+  display: block;
+  padding: 4px 0;
+}
+.svnb-fh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.svnb-fh b {
+  font-family: var(--svnb-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--svnb-ink-strong);
+  transition: color 0.15s ease;
+}
+.svnb-fh svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--svnb-dim);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+.svnb-fd {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--svnb-body);
+  max-width: 32ch;
+}
+.svnb-f:hover .svnb-fh b {
+  color: var(--svnb-accent);
+}
+.svnb-f:hover .svnb-fh svg {
+  transform: translateX(3px);
+  color: var(--svnb-accent);
+}
+/* row hover, the same tint the old dropdowns used */
+.svnb-f,
+.svnb-list a,
+.svnb-tile {
+  border-radius: 10px;
+}
+.svnb-f:hover {
+  background: #f7f8fd;
+  margin: 0 -10px;
+  padding: 4px 10px;
+}
+
+/* secondary links */
+.svnb-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+.svnb-col.has-label .svnb-list {
+  margin-top: 0;
+}
+.svnb-list a {
+  display: block;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  color: var(--svnb-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+.svnb-list a:hover {
+  background: #f4f5ff;
+  color: var(--svnb-ink-strong);
+}
+.svnb-list a small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--svnb-mut);
+  line-height: 1.45;
+}
+.svnb-sep {
+  height: 1px;
+  background: var(--svnb-line-2);
+  margin: 14px -10px 10px;
+}
+
+.svnb-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px;
+  margin: 0 -10px;
+  border-radius: 10px;
+  font-family: var(--svnb-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--svnb-ink-strong);
+  transition: background 0.14s ease;
+}
+.svnb-more svg {
+  width: 15px;
+  height: 15px;
+  color: var(--svnb-dim);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+.svnb-more:hover {
+  background: #f4f5ff;
+}
+.svnb-more:hover svg {
+  transform: translateX(3px);
+  color: var(--svnb-accent);
+}
+
+/* promo tile on the right-hand column */
+.svnb-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--svnb-line);
+  background: linear-gradient(160deg, #f7f8fd 0%, #eef2fd 100%);
+  color: var(--svnb-ink-strong);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.svnb-tile:hover {
+  border-color: #c9d2f5;
+  box-shadow: 0 12px 28px -18px rgba(20, 26, 66, 0.4);
+}
+.svnb-tile-k {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--svnb-accent);
+}
+.svnb-tile-t {
+  font-family: var(--svnb-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.svnb-tile-d {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--svnb-body);
+}
+.svnb-tile-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--svnb-accent);
+}
+.svnb-tile-l svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+.svnb-tile:hover .svnb-tile-l svg {
+  transform: translateX(3px);
+}
+
+/* ------------------------------------------------------------------ mobile drawer */
+.svnb-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 66, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 998;
+}
+.svnb.is-mob .svnb-scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+.svnb-mob {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--svnb-h);
+  bottom: 0;
+  z-index: 999;
+  background: #ffffff;
+  border-top: 1px solid var(--svnb-line);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px clamp(16px, 4vw, 28px) 44px;
+  display: none;
+}
+.svnb.is-mob .svnb-mob {
+  display: block;
+}
+.svnb-mob-link,
+.svnb-mob-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  text-align: left;
+  color: var(--svnb-ink-strong);
+  font-size: 17px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--svnb-line-2);
+}
+.svnb-mob-btn .svnb-caret {
+  width: 14px;
+  height: 14px;
+}
+.svnb-mob-btn[aria-expanded="true"] .svnb-caret {
+  transform: rotate(180deg);
+}
+.svnb-mob-sec {
+  padding: 2px 20px 8px;
+  border-bottom: 1px solid var(--svnb-line-2);
+}
+.svnb-mob-sec[hidden] {
+  display: none;
+}
+.svnb-mob-gl {
+  margin: 16px 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--svnb-dim);
+}
+.svnb-mob-sec a {
+  display: block;
+  padding: 11px 0;
+  color: var(--svnb-ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.svnb-mob-sec a:hover {
+  color: var(--svnb-accent);
+}
+.svnb-mob-sec .svnb-fd {
+  margin-top: 0;
+}
+.svnb .svnb-mob-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 22px 0 0;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--svnb-cta);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ breakpoints */
+@media (max-width: 1180px) {
+  .svnb-nav,
+  .svnb-panels {
+    display: none;
+  }
+  .svnb-burger {
+    display: inline-flex;
+  }
+}
+@media (min-width: 1181px) {
+  .svnb-mob,
+  .svnb-scrim {
+    display: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .svnb-logo img {
+    height: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .svnb .svnb-cta {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svnb *,
+  .svnb *::before,
+  .svnb *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* body scroll lock while the mobile drawer is open */
+html.svnb-lock,
+html.svnb-lock body {
+  overflow: hidden;
+}
