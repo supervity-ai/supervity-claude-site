@@ -106,3 +106,34 @@
     });
   });
 })();
+
+/* reveal on scroll, and the Auto Loop card stack */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('[data-rv]'));
+  if (els.length && 'IntersectionObserver' in window && !reduce) {
+    document.documentElement.classList.add('rv-on');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  var cards = [].slice.call(document.querySelectorAll('.al-card'));
+  if (!cards.length || reduce) return;
+  var wide = window.matchMedia('(min-width: 1025px)');
+  function frame() {
+    if (!wide.matches) { cards.forEach(function (c) { c.style.transform = ''; c.style.filter = ''; }); return; }
+    cards.forEach(function (c, i) {
+      var next = cards[i + 1]; if (!next) { c.style.transform = ''; c.style.filter = ''; return; }
+      var a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+      /* how far the next card has slid over this one, 0 to 1 */
+      var t = Math.max(0, Math.min(1, (a.bottom - b.top) / a.height));
+      var under = cards.length - 1 - i;
+      c.style.transform = 'scale(' + (1 - t * 0.035 * Math.min(under, 2)).toFixed(4) + ')';
+      c.style.filter = 'brightness(' + (1 - t * 0.04).toFixed(3) + ')';
+    });
+  }
+  var raf = 0;
+  function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; frame(); }); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+})();
