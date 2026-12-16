@@ -373,6 +373,10 @@
 
 /* body scroll lock while the mobile drawer is open */
 html.svnb-lock, html.svnb-lock body { overflow: hidden; }
+
+/* two-column library list inside the Resources panel */
+.svnb-list.svnb-cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; }
+.svnb-list.svnb-cols2 a { margin: 0; padding: 6px 10px; font-size: 14px; }
 </style>
 
 <div class="svnb" data-svnb>
@@ -531,11 +535,11 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
           </div>
         </div>
         <div class="svnb-col">
-          <a class="svnb-tile" href="/book-a-demo/">
-            <span class="svnb-tile-k">ROI workshop</span>
-            <span class="svnb-tile-t">Size your first department</span>
-            <span class="svnb-tile-d">A working session with your IT, finance and operations leads.</span>
-            <span class="svnb-tile-l">Book a workshop <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <a class="svnb-tile" href="/assessment/">
+            <span class="svnb-tile-k">Assessment</span>
+            <span class="svnb-tile-t">Find your AI maturity level</span>
+            <span class="svnb-tile-d">Six questions, about 10 minutes, a tailored read-out at the end.</span>
+            <span class="svnb-tile-l">Start the assessment <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
       </div>
@@ -552,12 +556,27 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
           <div class="svnb-list">
             <a href="/assessment/">Find your AI maturity level <small>Six questions, about 10 minutes</small></a>
           </div>
+          <div class="svnb-sep"></div>
+          <p class="svnb-gl">Library</p>
+          <div class="svnb-list svnb-cols2">
+            <a href="#">Blogs</a>
+            <a href="#">Newsletter</a>
+            <a href="#">Webinars</a>
+            <a href="#">Events</a>
+            <a href="#">Hackathons</a>
+            <a href="#">AI Bootcamp</a>
+            <a href="#">News</a>
+            <a href="#">Podcast</a>
+            <a href="#">Case Study</a>
+            <a href="#">Whitepaper</a>
+            <a href="#">Comparison</a>
+            <a href="#">Pages</a>
+          </div>
         </div>
         <div class="svnb-col has-label">
           <p class="svnb-gl">Company</p>
           <div class="svnb-list">
             <a href="/about/">About</a>
-            <a href="/about/#partners">Partners</a>
             <a href="/about/#careers">Careers</a>
             <a href="/about/#news">Newsroom</a>
           </div>
@@ -638,9 +657,21 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
       <p class="svnb-mob-gl">Resources</p>
       <a href="/manifesto/">The self-improving enterprise</a>
       <a href="/assessment/">Find your AI maturity level</a>
+      <p class="svnb-mob-gl">Library</p>
+      <a href="#">Blogs</a>
+      <a href="#">Newsletter</a>
+      <a href="#">Webinars</a>
+      <a href="#">Events</a>
+      <a href="#">Hackathons</a>
+      <a href="#">AI Bootcamp</a>
+      <a href="#">News</a>
+      <a href="#">Podcast</a>
+      <a href="#">Case Study</a>
+      <a href="#">Whitepaper</a>
+      <a href="#">Comparison</a>
+      <a href="#">Pages</a>
       <p class="svnb-mob-gl">Company</p>
       <a href="/about/">About</a>
-      <a href="/about/#partners">Partners</a>
       <a href="/about/#careers">Careers</a>
       <a href="/about/#news">Newsroom</a>
     </div>

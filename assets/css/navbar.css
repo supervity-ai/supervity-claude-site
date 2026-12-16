@@ -366,3 +366,7 @@
 
 /* body scroll lock while the mobile drawer is open */
 html.svnb-lock, html.svnb-lock body { overflow: hidden; }
+
+/* two-column library list inside the Resources panel */
+.svnb-list.svnb-cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; }
+.svnb-list.svnb-cols2 a { margin: 0; padding: 6px 10px; font-size: 14px; }

@@ -128,7 +128,7 @@
         display: flex;
         align-items: center;
         padding: 26px 0 38px;
-        background: #ffffff;
+        background: transparent;
         overflow: hidden;}
 .bkd .client-strip > p{flex: 0 0 190px;
         padding-right: 24px;
