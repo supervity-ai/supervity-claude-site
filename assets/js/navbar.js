@@ -29,6 +29,34 @@
     var scrim = root.querySelector('[data-svnb-scrim]');
     var mobBtns = [].slice.call(root.querySelectorAll('[data-svnb-mob-btn]'));
 
+    /* Webflow wraps a pasted embed in a `.w-embed` div that is only as tall as
+       the bar, so `position: sticky` has nowhere to travel and the bar scrolls
+       away with the page. Any ancestor that exists purely to hold the embed is
+       taken out of layout with `display: contents`, which gives the sticky bar
+       the whole page as its containing block. */
+    function repairSticky() {
+      var el = root.parentElement;
+      while (el && el !== document.body && el !== document.documentElement) {
+        var wraps = false;
+        for (var i = 0; i < el.children.length; i++) {
+          var c = el.children[i];
+          if (c === root || c.contains(root)) {
+            wraps = true;
+            continue;
+          }
+          var t = c.tagName;
+          if (t === 'STYLE' || t === 'SCRIPT' || t === 'LINK' || t === 'TEMPLATE' || t === 'NOSCRIPT')
+            continue;
+          if (!c.textContent.trim() && !c.children.length && !c.getAttribute('src')) continue;
+          return; /* a real sibling: this ancestor is page content, leave it alone */
+        }
+        if (!wraps) return;
+        el.classList.add('svnb-root-fix');
+        el = el.parentElement;
+      }
+    }
+    repairSticky();
+
     var openKey = null;
     var hoverTimer = null;
     var hoverOk = window.matchMedia('(hover: hover) and (pointer: fine)');

@@ -1,9 +1,8 @@
 <!-- Supervity navbar — single-file embed for Webflow.
      Paste into a Webflow Embed element (or a Code Embed) at the top of the page.
      Contains style + markup + behaviour; no external files, no dependencies.
-     Asset URL: assets/img/supervity-logo-white.png — hosting-relative; if Webflow
-     serves the logo elsewhere, change the one <img src> below.
-     Paths are root-relative, so this works on every page. -->
+     Logo: served from jsdelivr (the Webflow host does not serve /assets), so it
+     loads on any domain. Paths are root-relative, so this works on every page. -->
 <style>
 @font-face{font-family:'Geologica';font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/fonts/geologica-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Geologica';font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/fonts/geologica-latin-500-normal.woff2) format('woff2')}
@@ -430,7 +429,7 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
   <div class="svnb-bar">
     <div class="svnb-in">
       <a class="svnb-logo" href="/" aria-label="Supervity home">
-        <img src="/assets/img/supervity-logo.png" alt="Supervity" width="106" height="28" />
+        <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/supervity-logo.png" alt="Supervity" width="106" height="28" />
       </a>
 
       <nav class="svnb-nav" aria-label="Main">
@@ -756,6 +755,34 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
     var burger = root.querySelector('[data-svnb-burger]');
     var scrim = root.querySelector('[data-svnb-scrim]');
     var mobBtns = [].slice.call(root.querySelectorAll('[data-svnb-mob-btn]'));
+
+    /* Webflow wraps a pasted embed in a `.w-embed` div that is only as tall as
+       the bar, so `position: sticky` has nowhere to travel and the bar scrolls
+       away with the page. Any ancestor that exists purely to hold the embed is
+       taken out of layout with `display: contents`, which gives the sticky bar
+       the whole page as its containing block. */
+    function repairSticky() {
+      var el = root.parentElement;
+      while (el && el !== document.body && el !== document.documentElement) {
+        var wraps = false;
+        for (var i = 0; i < el.children.length; i++) {
+          var c = el.children[i];
+          if (c === root || c.contains(root)) {
+            wraps = true;
+            continue;
+          }
+          var t = c.tagName;
+          if (t === 'STYLE' || t === 'SCRIPT' || t === 'LINK' || t === 'TEMPLATE' || t === 'NOSCRIPT')
+            continue;
+          if (!c.textContent.trim() && !c.children.length && !c.getAttribute('src')) continue;
+          return; /* a real sibling: this ancestor is page content, leave it alone */
+        }
+        if (!wraps) return;
+        el.classList.add('svnb-root-fix');
+        el = el.parentElement;
+      }
+    }
+    repairSticky();
 
     var openKey = null;
     var hoverTimer = null;
