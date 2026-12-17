@@ -43,40 +43,40 @@ no `<head>`, no external stylesheets of your own.
 | --- | --- | --- | ---: | --- |
 | 404 | `/404` | `404.html` | 5,880 | — |
 | about | `/about/` | `about.html` | 15,141 | — |
-| ai-dimension-auto-graph | `/ai-dimension/auto-graph/` | `ai-dimension-auto-graph.html` | 29,724 | — |
+| ai-dimension-auto-graph | `/ai-dimension/auto-graph/` | `ai-dimension-auto-graph.html` | 29,715 | — |
 | ai-dimension-works-with | `/ai-dimension/works-with/` | `ai-dimension-works-with.html` | 37,497 | `embed/ai-dimension-works-with.css` |
 | ai-dimension | `/ai-dimension/` | `ai-dimension.html` | 45,424 | `embed/ai-dimension.css`, `embed/ai-dimension.js` |
 | assessment | `/assessment/` | `assessment.html` | 23,693 | — |
-| autopilot | `/autopilot/` | `autopilot.html` | 20,466 | — |
+| autopilot | `/autopilot/` | `autopilot.html` | 20,514 | — |
 | book-an-roi-workshop | `/book-an-roi-workshop/` | `book-an-roi-workshop.html` | 31,962 | — |
 | compare | `/compare/` | `compare.html` | 24,485 | — |
-| customers | `/customers/` | `customers.html` | 20,612 | — |
+| customers | `/customers/` | `customers.html` | 20,660 | — |
 | developers | `/developers/` | `developers.html` | 14,339 | — |
 | home | `/index.html` | `home.html` | 33,904 | `embed/home.css`, `embed/home.js` |
-| industries-building-materials | `/industries/building-materials/` | `industries-building-materials.html` | 22,742 | — |
-| industries-consumer-goods-retail | `/industries/consumer-goods-retail/` | `industries-consumer-goods-retail.html` | 22,843 | — |
-| industries-defense-government | `/industries/defense-government/` | `industries-defense-government.html` | 22,892 | — |
-| industries-energy-utilities | `/industries/energy-utilities/` | `industries-energy-utilities.html` | 22,761 | — |
-| industries-financial-services | `/industries/financial-services/` | `industries-financial-services.html` | 22,922 | — |
-| industries-manufacturing | `/industries/manufacturing/` | `industries-manufacturing.html` | 22,806 | — |
-| industries-pharma-life-sciences | `/industries/pharma-life-sciences/` | `industries-pharma-life-sciences.html` | 22,869 | — |
-| industries-real-estate-infrastructure | `/industries/real-estate-infrastructure/` | `industries-real-estate-infrastructure.html` | 22,753 | — |
+| industries-building-materials | `/industries/building-materials/` | `industries-building-materials.html` | 22,790 | — |
+| industries-consumer-goods-retail | `/industries/consumer-goods-retail/` | `industries-consumer-goods-retail.html` | 22,891 | — |
+| industries-defense-government | `/industries/defense-government/` | `industries-defense-government.html` | 22,940 | — |
+| industries-energy-utilities | `/industries/energy-utilities/` | `industries-energy-utilities.html` | 22,809 | — |
+| industries-financial-services | `/industries/financial-services/` | `industries-financial-services.html` | 22,970 | — |
+| industries-manufacturing | `/industries/manufacturing/` | `industries-manufacturing.html` | 22,854 | — |
+| industries-pharma-life-sciences | `/industries/pharma-life-sciences/` | `industries-pharma-life-sciences.html` | 22,917 | — |
+| industries-real-estate-infrastructure | `/industries/real-estate-infrastructure/` | `industries-real-estate-infrastructure.html` | 22,801 | — |
 | industries | `/industries/` | `industries.html` | 15,290 | — |
 | leaders | `/leaders/` | `leaders.html` | 35,394 | — |
 | manifesto | `/manifesto/` | `manifesto.html` | 15,475 | — |
 | pricing | `/pricing/` | `pricing.html` | 27,406 | — |
-| products-auto-code | `/products/auto-code/` | `products-auto-code.html` | 23,615 | — |
-| products-finance | `/products/finance/` | `products-finance.html` | 28,030 | — |
-| products-hr | `/products/hr/` | `products-hr.html` | 26,778 | — |
-| products-it | `/products/it/` | `products-it.html` | 27,529 | — |
-| products-order-to-cash | `/products/order-to-cash/` | `products-order-to-cash.html` | 27,442 | — |
-| products-procure-to-pay | `/products/procure-to-pay/` | `products-procure-to-pay.html` | 27,645 | — |
-| products-supply-chain | `/products/supply-chain/` | `products-supply-chain.html` | 27,265 | — |
-| products | `/products/` | `products.html` | 28,760 | — |
+| products-auto-code | `/products/auto-code/` | `products-auto-code.html` | 23,606 | — |
+| products-finance | `/products/finance/` | `products-finance.html` | 28,078 | — |
+| products-hr | `/products/hr/` | `products-hr.html` | 26,826 | — |
+| products-it | `/products/it/` | `products-it.html` | 27,577 | — |
+| products-order-to-cash | `/products/order-to-cash/` | `products-order-to-cash.html` | 27,490 | — |
+| products-procure-to-pay | `/products/procure-to-pay/` | `products-procure-to-pay.html` | 27,693 | — |
+| products-supply-chain | `/products/supply-chain/` | `products-supply-chain.html` | 27,313 | — |
+| products | `/products/` | `products.html` | 28,808 | — |
 | resources | `/resources/` | `resources.html` | 10,453 | — |
 | roi-workshop | `/roi-workshop/` | `roi-workshop.html` | 19,440 | — |
-| trust | `/trust/` | `trust.html` | 27,662 | — |
-| why-owned-ai | `/why-owned-ai/` | `why-owned-ai.html` | 21,268 | — |
+| trust | `/trust/` | `trust.html` | 27,653 | — |
+| why-owned-ai | `/why-owned-ai/` | `why-owned-ai.html` | 21,259 | — |
 
 ## Reusable embeds
 

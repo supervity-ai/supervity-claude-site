@@ -70,15 +70,16 @@
   mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .sv-ctrack{display:flex;align-items:center;width:max-content;animation:sv-client-scroll 32s linear infinite}
 .sv-cmask:hover .sv-ctrack{animation-play-state:paused}
-.sv-cgroup{display:flex;align-items:center;gap:0;padding-right:0}
-.sv-cgroup img{display:block;width:auto;max-width:none;height:26px;object-fit:contain;padding:0 clamp(26px,4vw,56px);filter:grayscale(1);opacity:.72}
+.sv-cgroup{display:flex;align-items:center;gap:clamp(26px,4vw,56px);padding-right:clamp(26px,4vw,56px)}
+.sv-cgroup img{display:block;flex:none;width:clamp(88px,7.4vw,112px);max-width:none;height:22px;object-fit:contain;padding:0;filter:grayscale(1);opacity:.72}
 @keyframes sv-client-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.sv-ctrack{animation:none}}
 @media (max-width:700px){
   .sv-clients{padding:18px 0 22px}
   .sv-cview{gap:18px}
   .sv-clabel{padding-right:18px;font-size:12px}
-  .sv-cgroup img{height:22px;padding:0 22px}
+  .sv-cgroup{gap:22px;padding-right:22px}
+  .sv-cgroup img{width:74px;height:18px}
 }
 </style>
 <!-- Home hero (Hero v4, scroll-driven). Scoped under .svh. -->
@@ -341,6 +342,14 @@
       }
       .svh-copy.off {
         pointer-events: none;
+      }
+      /* before the script's first frame, nothing in the hero copy is visible:
+         both copy blocks used to paint at opacity 1 for one frame (the flash) */
+      .svh .svh-copy {
+        opacity: 0;
+      }
+      .svh .svh-copyC > * {
+        opacity: 0;
       }
 
       /* the glass tag panel: floor name and its three processes */
@@ -3734,17 +3743,56 @@
           return c;
         }
 
-        /* ---------- skip: straight past the hero track ---------- */
+        /* ---------- skip: plays the remaining stages one after another, then leaves ---------- */
         (() => {
           const b = $(".svh-skip");
           if (!b) return;
-          b.addEventListener("click", () => {
+          let skipping = false;
+          /* a rAF tween rather than scrollTo({behavior:'smooth'}): Chromium drops a
+             smooth scroll that follows several instant scrolls, which is exactly
+             what the stage steps above do */
+          const leave = () => {
             const tr = $(".svh-track");
             const next = document.querySelector(".sv-clients");
             const y = next
               ? next.getBoundingClientRect().top + scrollY - 76
               : tr.getBoundingClientRect().top + scrollY + tr.offsetHeight;
-            scrollTo({ top: y, behavior: RM ? "auto" : "smooth" });
+            const from = scrollY,
+              d = RM ? 1 : 620,
+              t0 = performance.now();
+            if (RM) scrollTo({ top: y, behavior: "auto" });
+            else {
+              const f = (t) => {
+                const u = cl((t - t0) / d);
+                scrollTo(0, lr(from, y, 1 - Math.pow(1 - u, 3)));
+                if (u < 1) requestAnimationFrame(f);
+              };
+              requestAnimationFrame(f);
+            }
+            skipping = false;
+          };
+          b.addEventListener("click", () => {
+            if (skipping) return;
+            if (RM) return leave();
+            /* nothing left to play: already past the last stage */
+            if (stp >= 3) return leave();
+            skipping = true;
+            const step = (k) => {
+              if (!skipping) return;
+              if (k > 3) return setTimeout(leave, 380);
+              setStage(k);
+              /* the same duration the scroll tween uses, plus a short beat */
+              const d = tw ? tw.d : 750;
+              setTimeout(() => step(k + 1), d + 140);
+            };
+            step(stp + 1);
+          });
+          /* a manual scroll or swipe cancels the run */
+          addEventListener("wheel", () => (skipping = false), { passive: true });
+          addEventListener("touchstart", () => (skipping = false), { passive: true });
+          addEventListener("keydown", (e) => {
+            if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(e.key))
+              skipping = false;
           });
         })();
 
