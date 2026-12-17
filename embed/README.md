@@ -42,7 +42,7 @@ no `<head>`, no external stylesheets of your own.
 | Page | Webflow path | Embed | Size | Extra files |
 | --- | --- | --- | ---: | --- |
 | 404 | `/404` | `404.html` | 5,880 | — |
-| about | `/about/` | `about.html` | 15,202 | — |
+| about | `/about/` | `about.html` | 15,141 | — |
 | ai-dimension-auto-graph | `/ai-dimension/auto-graph/` | `ai-dimension-auto-graph.html` | 29,724 | — |
 | ai-dimension-works-with | `/ai-dimension/works-with/` | `ai-dimension-works-with.html` | 37,497 | `embed/ai-dimension-works-with.css` |
 | ai-dimension | `/ai-dimension/` | `ai-dimension.html` | 45,424 | `embed/ai-dimension.css`, `embed/ai-dimension.js` |
@@ -52,19 +52,19 @@ no `<head>`, no external stylesheets of your own.
 | compare | `/compare/` | `compare.html` | 24,485 | — |
 | customers | `/customers/` | `customers.html` | 20,612 | — |
 | developers | `/developers/` | `developers.html` | 14,339 | — |
-| home | `/index.html` | `home.html` | 34,030 | `embed/home.css`, `embed/home.js` |
-| industries-building-materials | `/industries/building-materials/` | `industries-building-materials.html` | 23,009 | — |
-| industries-consumer-goods-retail | `/industries/consumer-goods-retail/` | `industries-consumer-goods-retail.html` | 23,110 | — |
-| industries-defense-government | `/industries/defense-government/` | `industries-defense-government.html` | 23,159 | — |
-| industries-energy-utilities | `/industries/energy-utilities/` | `industries-energy-utilities.html` | 23,028 | — |
-| industries-financial-services | `/industries/financial-services/` | `industries-financial-services.html` | 23,189 | — |
-| industries-manufacturing | `/industries/manufacturing/` | `industries-manufacturing.html` | 23,073 | — |
-| industries-pharma-life-sciences | `/industries/pharma-life-sciences/` | `industries-pharma-life-sciences.html` | 23,136 | — |
-| industries-real-estate-infrastructure | `/industries/real-estate-infrastructure/` | `industries-real-estate-infrastructure.html` | 23,020 | — |
+| home | `/index.html` | `home.html` | 33,904 | `embed/home.css`, `embed/home.js` |
+| industries-building-materials | `/industries/building-materials/` | `industries-building-materials.html` | 22,742 | — |
+| industries-consumer-goods-retail | `/industries/consumer-goods-retail/` | `industries-consumer-goods-retail.html` | 22,843 | — |
+| industries-defense-government | `/industries/defense-government/` | `industries-defense-government.html` | 22,892 | — |
+| industries-energy-utilities | `/industries/energy-utilities/` | `industries-energy-utilities.html` | 22,761 | — |
+| industries-financial-services | `/industries/financial-services/` | `industries-financial-services.html` | 22,922 | — |
+| industries-manufacturing | `/industries/manufacturing/` | `industries-manufacturing.html` | 22,806 | — |
+| industries-pharma-life-sciences | `/industries/pharma-life-sciences/` | `industries-pharma-life-sciences.html` | 22,869 | — |
+| industries-real-estate-infrastructure | `/industries/real-estate-infrastructure/` | `industries-real-estate-infrastructure.html` | 22,753 | — |
 | industries | `/industries/` | `industries.html` | 15,290 | — |
-| leaders | `/leaders/` | `leaders.html` | 35,387 | — |
+| leaders | `/leaders/` | `leaders.html` | 35,394 | — |
 | manifesto | `/manifesto/` | `manifesto.html` | 15,475 | — |
-| pricing | `/pricing/` | `pricing.html` | 27,448 | — |
+| pricing | `/pricing/` | `pricing.html` | 27,406 | — |
 | products-auto-code | `/products/auto-code/` | `products-auto-code.html` | 23,615 | — |
 | products-finance | `/products/finance/` | `products-finance.html` | 28,030 | — |
 | products-hr | `/products/hr/` | `products-hr.html` | 26,778 | — |
@@ -75,13 +75,13 @@ no `<head>`, no external stylesheets of your own.
 | products | `/products/` | `products.html` | 28,760 | — |
 | resources | `/resources/` | `resources.html` | 10,453 | — |
 | roi-workshop | `/roi-workshop/` | `roi-workshop.html` | 19,440 | — |
-| trust | `/trust/` | `trust.html` | 28,478 | — |
-| why-owned-ai | `/why-owned-ai/` | `why-owned-ai.html` | 21,765 | — |
+| trust | `/trust/` | `trust.html` | 27,662 | — |
+| why-owned-ai | `/why-owned-ai/` | `why-owned-ai.html` | 21,268 | — |
 
 ## Reusable embeds
 
-- **`navbar-embed.html`** — Top navigation, light theme, megamenu + mobile drawer. Includes the Supervity logo (jsdelivr) and the Geologica / Funnel Display fonts. (39,204 chars)
-- **`footer-embed.html`** — Dark footer band: logo, blurb, five link columns, legal row. Includes the Supervity logo and fonts. (5,689 chars)
+- **`navbar-embed.html`** — Top navigation, light theme, megamenu + mobile drawer. Includes the Supervity logo (jsdelivr) and the Geologica / Funnel Display fonts. (39,150 chars)
+- **`footer-embed.html`** — Dark footer band: logo, blurb, five link columns, legal row. Includes the Supervity logo and fonts. (5,672 chars)
 
 ## Notes
 
@@ -93,3 +93,6 @@ no `<head>`, no external stylesheets of your own.
   the live site does; that is the only iframe in the embeds.
 - `ai-dimension/svh-layer.html` and `customers/stories/index.html` are build
   inputs, not published pages, so they have no embed.
+- `/trust/` is **hidden for now**: the page is `noindex,nofollow`, removed from
+  `sitemap.xml`, and unlinked from the navbar, footer and every page. Its embed
+  is still built so the page can be switched back on by restoring the links.
