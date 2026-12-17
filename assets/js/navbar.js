@@ -138,13 +138,43 @@
     });
 
     /* ---------------- mobile drawer ---------------- */
+    var mobDrawer = root.querySelector('.svnb-mob');
+    var mobClose = root.querySelector('[data-svnb-mob-close]');
+
+    // burger glyph: three bars when closed, an X when the drawer is open
+    var BURGER_OPEN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    var BURGER_CLOSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+    // every page gets a visible Close control inside the drawer, injected once
+    if (mobDrawer && !mobClose) {
+      var head = document.createElement('div');
+      head.className = 'svnb-mob-head';
+      mobClose = document.createElement('button');
+      mobClose.type = 'button';
+      mobClose.className = 'svnb-mob-close';
+      mobClose.setAttribute('data-svnb-mob-close', '');
+      mobClose.setAttribute('aria-label', 'Close menu');
+      mobClose.innerHTML =
+        BURGER_CLOSE + '<span>Close</span>';
+      head.appendChild(mobClose);
+      mobDrawer.insertBefore(head, mobDrawer.firstChild);
+    }
+    if (mobClose) {
+      mobClose.addEventListener('click', function () {
+        setMobile(false);
+        if (burger) burger.focus({ preventScroll: true });
+      });
+    }
+
     function setMobile(on) {
       root.classList.toggle('is-mob', on);
       document.documentElement.classList.toggle('svnb-lock', on);
       if (burger) {
         burger.setAttribute('aria-expanded', on ? 'true' : 'false');
         burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+        burger.innerHTML = on ? BURGER_CLOSE : BURGER_OPEN;
       }
+      if (mobDrawer) mobDrawer.scrollTop = 0;
       if (!on) closeAllMobSections();
     }
 

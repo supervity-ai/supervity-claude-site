@@ -68,10 +68,10 @@
 .sv-cmask{flex:1 1 auto;min-width:0;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.sv-ctrack{display:flex;align-items:center;width:max-content;animation:sv-client-scroll 32s linear infinite}
+.sv-ctrack{display:flex;align-items:center;width:max-content;animation:sv-client-scroll 64s linear infinite}
 .sv-cmask:hover .sv-ctrack{animation-play-state:paused}
 .sv-cgroup{display:flex;align-items:center;gap:clamp(26px,4vw,56px);padding-right:clamp(26px,4vw,56px)}
-.sv-cgroup img{display:block;flex:none;width:clamp(88px,7.4vw,112px);max-width:none;height:22px;object-fit:contain;padding:0;filter:grayscale(1);opacity:.72}
+.sv-cgroup img{display:block;flex:none;width:auto;max-width:clamp(96px,8.6vw,132px);height:clamp(20px,2.1vw,26px);object-fit:contain;padding:0;filter:grayscale(1);opacity:.72}
 @keyframes sv-client-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.sv-ctrack{animation:none}}
 @media (max-width:700px){
@@ -79,7 +79,7 @@
   .sv-cview{gap:18px}
   .sv-clabel{padding-right:18px;font-size:12px}
   .sv-cgroup{gap:22px;padding-right:22px}
-  .sv-cgroup img{width:74px;height:18px}
+  .sv-cgroup img{max-width:88px;height:17px}
 }
 </style>
 <!-- Home hero (Hero v4, scroll-driven). Scoped under .svh. -->
@@ -3743,56 +3743,58 @@
           return c;
         }
 
-        /* ---------- skip: plays the remaining stages one after another, then leaves ---------- */
+        /* ---------- skip: play every remaining stage in full, end on the last frame ---------- */
         (() => {
           const b = $(".svh-skip");
           if (!b) return;
-          let skipping = false;
-          /* a rAF tween rather than scrollTo({behavior:'smooth'}): Chromium drops a
-             smooth scroll that follows several instant scrolls, which is exactly
-             what the stage steps above do */
-          const leave = () => {
-            const tr = $(".svh-track");
-            const next = document.querySelector(".sv-clients");
-            const y = next
-              ? next.getBoundingClientRect().top + scrollY - 76
-              : tr.getBoundingClientRect().top + scrollY + tr.offsetHeight;
-            const from = scrollY,
-              d = RM ? 1 : 620,
-              t0 = performance.now();
-            if (RM) scrollTo({ top: y, behavior: "auto" });
-            else {
-              const f = (t) => {
-                const u = cl((t - t0) / d);
-                scrollTo(0, lr(from, y, 1 - Math.pow(1 - u, 3)));
-                if (u < 1) requestAnimationFrame(f);
+          let running = false;
+
+          const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+          const run = async () => {
+            if (running) return;
+            running = true;
+            skipping = true;
+
+            /* on a slow first load the hero script may still be parsing when the
+               button is clicked; nothing below exists until it has run */
+            await new Promise((res) => {
+              const t0 = performance.now();
+              const waitReady = () => {
+                if (window.__svhReady || performance.now() - t0 > 6000) return res();
+                setTimeout(waitReady, 50);
               };
-              requestAnimationFrame(f);
+              waitReady();
+            });
+            /* the intro camera move belongs to the story; finish it first so the
+               stages below start from a settled frame */
+            intro = 1;
+
+            /* the last stage is by far the longest (the desk grows into the
+               building), so each step is held for exactly as long as its tween
+               runs — that is what "the animation finished" means */
+            for (let k = stp + 1; k <= 3; k++) {
+              setStage(k);
+              const d = tw ? tw.d : 750;
+              await wait(RM ? 40 : d + 140);
             }
+
+            /* land on the end of the hero timeline and stay there: skip means
+               "play the rest for me", not "jump to the next section" */
+            const end = STAGE_S[3];
+            stp = 3;
+            target = cur = end;
+            tw = null;
+            busy = 0;
+            render();
+
+            running = false;
             skipping = false;
           };
-          b.addEventListener("click", () => {
-            if (skipping) return;
-            if (RM) return leave();
-            /* nothing left to play: already past the last stage */
-            if (stp >= 3) return leave();
-            skipping = true;
-            const step = (k) => {
-              if (!skipping) return;
-              if (k > 3) return setTimeout(leave, 380);
-              setStage(k);
-              /* the same duration the scroll tween uses, plus a short beat */
-              const d = tw ? tw.d : 750;
-              setTimeout(() => step(k + 1), d + 140);
-            };
-            step(stp + 1);
-          });
-          /* a manual scroll or swipe cancels the run */
-          addEventListener("wheel", () => (skipping = false), { passive: true });
-          addEventListener("touchstart", () => (skipping = false), { passive: true });
-          addEventListener("keydown", (e) => {
-            if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(e.key))
-              skipping = false;
+
+          b.addEventListener("click", (e) => {
+            e.preventDefault();
+            run();
           });
         })();
 
@@ -3825,7 +3827,9 @@
           tw = null,
           busy = 0,
           lastW = 0,
-          ign = false;
+          ign = false,
+          leaving = false,
+          skipping = false;
         /* three steps: one gesture (wheel, swipe or key) plays one whole step, so the story never stops half way */
         const spanOf = () => Math.max(1, track.offsetHeight - innerHeight),
           topOf = () => track.getBoundingClientRect().top + scrollY,
@@ -3853,6 +3857,11 @@
           scrollTo({ top: anchor(k), behavior: "instant" });
         }
         function readScroll() {
+          /* while the skip run is walking the stages, a scroll event from a
+             layout shift (fonts, lazy images) must not be read as the visitor
+             scrubbing the timeline — it would call setStage and yank the run
+             back to an earlier stage, which is why the skip used to stall */
+          if (leaving || skipping) return;
           if (ign) {
             ign = false;
             return;
@@ -3873,6 +3882,10 @@
         addEventListener(
           "wheel",
           (e) => {
+            if (skipping) {
+              e.preventDefault();
+              return;
+            }
             if (Math.abs(e.deltaY) < 1) return;
             const dir = e.deltaY > 0 ? 1 : -1,
               now = performance.now(),
@@ -3907,6 +3920,10 @@
         addEventListener(
           "touchmove",
           (e) => {
+            if (skipping) {
+              e.preventDefault();
+              return;
+            }
             if (ty === null) return;
             const d = ty - e.touches[0].clientY;
             if (Math.abs(d) < 4) return;
@@ -3941,6 +3958,7 @@
           { passive: true },
         );
         addEventListener("keydown", (e) => {
+          if (skipping) return;
           if (
             !active() ||
             /input|textarea|select/i.test((e.target && e.target.tagName) || "")
@@ -4421,6 +4439,9 @@
         window.addEventListener("svh-city-ready", render);
         layout();
         requestAnimationFrame(loop);
+        /* the skip handler is bound before this script runs, so tell it the
+           stage machine is live before it may use it */
+        window.__svhReady = true;
       })();
     </script>
     <script type="module">
@@ -6371,22 +6392,52 @@
     <div class="sv-cmask">
       <div class="sv-ctrack">
         <div class="sv-cgroup">
-          <img src="assets/img/logo-banorte.png" alt="Banorte" loading="lazy">
-          <img src="assets/img/logo-cocacola.png" alt="Coca-Cola" loading="lazy">
-          <img src="assets/img/logo-gruve.png" alt="Gruve" loading="lazy">
-          <img src="assets/img/logo-tmobile.png" alt="T-Mobile" loading="lazy">
-          <img src="assets/img/logo-oversight.png" alt="Oversight" loading="lazy">
-          <img src="assets/img/logo-indusind.png" alt="IndusInd Bank" loading="lazy">
-          <img src="assets/img/logo-amd.png" alt="AMD" loading="lazy">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/1.png" alt="Banorte" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/2.png" alt="NEC" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/3.png" alt="Coca-Cola" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/4.png" alt="Keurig Dr Pepper" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/5.png" alt="RELI Group" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/6.png" alt="AMD" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/7.png" alt="Government of India" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/8.png" alt="Adani" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/9.png" alt="IndusInd Bank" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/10.png" alt="NABARD" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/11.png" alt="BSE" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/12.png" alt="Holcim" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/13.png" alt="Amrize" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/14.png" alt="Votorantim" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/15.png" alt="Daikin" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/16.png" alt="Indiana Tech" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/17.png" alt="Oberoi Realty" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/18.png" alt="Mondelēz International" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/19.png" alt="FrieslandCampina" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/20.png" alt="Wilmar" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/21.png" alt="IKEA" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/22.png" alt="State of West Virginia" loading="lazy" decoding="async">
         </div>
         <div class="sv-cgroup" aria-hidden="true">
-          <img src="assets/img/logo-banorte.png" alt="" loading="lazy">
-          <img src="assets/img/logo-cocacola.png" alt="" loading="lazy">
-          <img src="assets/img/logo-gruve.png" alt="" loading="lazy">
-          <img src="assets/img/logo-tmobile.png" alt="" loading="lazy">
-          <img src="assets/img/logo-oversight.png" alt="" loading="lazy">
-          <img src="assets/img/logo-indusind.png" alt="" loading="lazy">
-          <img src="assets/img/logo-amd.png" alt="" loading="lazy">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/1.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/2.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/3.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/4.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/5.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/6.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/7.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/8.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/9.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/10.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/11.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/12.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/13.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/14.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/15.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/16.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/17.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/18.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/19.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/20.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/21.png" alt="" loading="lazy" decoding="async">
+          <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/slider-img/22.png" alt="" loading="lazy" decoding="async">
         </div>
       </div>
     </div>

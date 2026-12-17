@@ -51,6 +51,11 @@
   --svnb-max: 1360px;
   position: sticky;
   top: 0;
+  /* sticky only holds while the element's containing block is on screen. In a
+     Webflow Code Embed the wrapper (.w-embed) is exactly as tall as the bar, so
+     sticky has nowhere to travel. Lifting those ancestors to full page height
+     gives the sticky bar a track to slide along. */
+  align-self: flex-start;
   z-index: 1000;
   /* NB: no backdrop-filter here. A filter on the root would make it a containing
      block for the position: fixed mobile drawer below. The blur lives on the bar. */
@@ -61,6 +66,13 @@
   box-sizing: border-box;
   width: 100%;
   isolation: isolate;
+}
+/* Webflow Code Embeds wrap the markup in a `.w-embed` div that is exactly as tall
+   as the bar, which leaves a sticky child nowhere to stick. `display: contents`
+   takes that wrapper out of layout so the sticky bar rides the page instead.
+   Same for any other single-child wrapper the embed may be pasted into. */
+.svnb-root-fix {
+  display: contents !important;
 }
 .svnb *,
 .svnb *::before,
@@ -73,6 +85,7 @@
 /* ------------------------------------------------------------------ bar */
 .svnb-bar {
   position: relative;
+  z-index: 1001; /* stays clickable above the scrim (997) and drawer (999) */
   display: flex;
   align-items: center;
   height: var(--svnb-h);
@@ -293,7 +306,7 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
-  z-index: 998;
+  z-index: 997;
 }
 .svnb.is-mob .svnb-scrim { opacity: 1; pointer-events: auto; }
 .svnb-mob {
@@ -306,10 +319,38 @@
   background: #ffffff;
   border-top: 1px solid var(--svnb-line);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  padding: 6px clamp(16px, 4vw, 28px) 44px;
+  touch-action: pan-y;
+  padding: 6px clamp(16px, 4vw, 28px) calc(44px + env(safe-area-inset-bottom, 0px));
   display: none;
 }
+.svnb-mob-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 calc(-1 * clamp(16px, 4vw, 28px)) 4px;
+  padding: 10px clamp(16px, 4vw, 28px);
+  background: #ffffff;
+  border-bottom: 1px solid var(--svnb-line-2);
+}
+.svnb-mob-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--svnb-line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--svnb-ink-strong);
+  font: 500 14px/1 var(--svnb-font);
+  cursor: pointer;
+}
+.svnb-mob-close:hover { background: var(--svnb-hover); }
+.svnb-mob-close svg { width: 17px; height: 17px; }
 .svnb.is-mob .svnb-mob { display: block; }
 .svnb-mob-link,
 .svnb-mob-btn {
@@ -389,7 +430,7 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
   <div class="svnb-bar">
     <div class="svnb-in">
       <a class="svnb-logo" href="/" aria-label="Supervity home">
-        <img src="https://cdn.jsdelivr.net/gh/supervity-ai/supervity-claude-site@main/assets/img/supervity-logo.png" alt="Supervity" width="106" height="28" />
+        <img src="/assets/img/supervity-logo.png" alt="Supervity" width="106" height="28" />
       </a>
 
       <nav class="svnb-nav" aria-label="Main">
@@ -825,13 +866,43 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
     });
 
     /* ---------------- mobile drawer ---------------- */
+    var mobDrawer = root.querySelector('.svnb-mob');
+    var mobClose = root.querySelector('[data-svnb-mob-close]');
+
+    // burger glyph: three bars when closed, an X when the drawer is open
+    var BURGER_OPEN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    var BURGER_CLOSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+    // every page gets a visible Close control inside the drawer, injected once
+    if (mobDrawer && !mobClose) {
+      var head = document.createElement('div');
+      head.className = 'svnb-mob-head';
+      mobClose = document.createElement('button');
+      mobClose.type = 'button';
+      mobClose.className = 'svnb-mob-close';
+      mobClose.setAttribute('data-svnb-mob-close', '');
+      mobClose.setAttribute('aria-label', 'Close menu');
+      mobClose.innerHTML =
+        BURGER_CLOSE + '<span>Close</span>';
+      head.appendChild(mobClose);
+      mobDrawer.insertBefore(head, mobDrawer.firstChild);
+    }
+    if (mobClose) {
+      mobClose.addEventListener('click', function () {
+        setMobile(false);
+        if (burger) burger.focus({ preventScroll: true });
+      });
+    }
+
     function setMobile(on) {
       root.classList.toggle('is-mob', on);
       document.documentElement.classList.toggle('svnb-lock', on);
       if (burger) {
         burger.setAttribute('aria-expanded', on ? 'true' : 'false');
         burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+        burger.innerHTML = on ? BURGER_CLOSE : BURGER_OPEN;
       }
+      if (mobDrawer) mobDrawer.scrollTop = 0;
       if (!on) closeAllMobSections();
     }
 

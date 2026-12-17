@@ -80,7 +80,7 @@ no `<head>`, no external stylesheets of your own.
 
 ## Reusable embeds
 
-- **`navbar-embed.html`** — Top navigation, light theme, megamenu + mobile drawer. Includes the Supervity logo (jsdelivr) and the Geologica / Funnel Display fonts. (39,150 chars)
+- **`navbar-embed.html`** — Top navigation, light theme, megamenu + mobile drawer. Includes the Supervity logo (jsdelivr) and the Geologica / Funnel Display fonts. (41,231 chars)
 - **`footer-embed.html`** — Dark footer band: logo, blurb, five link columns, legal row. Includes the Supervity logo and fonts. (5,672 chars)
 
 ## Notes
