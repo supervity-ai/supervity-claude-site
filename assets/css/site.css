@@ -246,7 +246,7 @@ img{max-width:100%}
         --blue: #4f5fe0;
         --body: #5e6373;
         --line: #e2e6ef;
-        --green: #237761;
+        --green: #4f5fe0;
         --grow: 3.3;
         --h: 430px;
         --pad: 80px;
@@ -446,7 +446,7 @@ img{max-width:100%}
       .rb-pf {
         margin-top: 16px;
         padding: 2px 0 2px 12px;
-        border-left: 2px solid #459780;
+        border-left: 2px solid #8f9ae8;
       }
       .rb-pf em {
         display: block;
@@ -457,7 +457,7 @@ img{max-width:100%}
         font-style: normal;
         letter-spacing: 0.09em;
         text-transform: uppercase;
-        color: #377861;
+        color: #4f5fe0;
       }
       .rb-pr {
         display: flex;
@@ -479,7 +479,7 @@ img{max-width:100%}
         font:
           400 12.5px/1.35 Geologica,
           sans-serif;
-        color: #425b55;
+        color: #425169;
       }
       .rb-in a {
         margin-top: auto;
