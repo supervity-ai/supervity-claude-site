@@ -194,9 +194,34 @@
       });
     }
 
+    /* overflow:hidden on html/body is enough on desktop but iOS Safari keeps
+       scrolling the page behind a fixed drawer. Pin the body with a negative
+       top offset instead, then restore the scroll position on close. */
+    var lockY = 0;
+    function lockScroll(on) {
+      var de = document.documentElement,
+        body = document.body;
+      de.classList.toggle('svnb-lock', on);
+      if (on) {
+        lockY = window.pageYOffset || de.scrollTop || 0;
+        body.style.position = 'fixed';
+        body.style.top = -lockY + 'px';
+        body.style.left = '0';
+        body.style.right = '0';
+        body.style.width = '100%';
+      } else if (body.style.position === 'fixed') {
+        body.style.position = '';
+        body.style.top = '';
+        body.style.left = '';
+        body.style.right = '';
+        body.style.width = '';
+        window.scrollTo(0, lockY);
+      }
+    }
+
     function setMobile(on) {
       root.classList.toggle('is-mob', on);
-      document.documentElement.classList.toggle('svnb-lock', on);
+      lockScroll(on);
       if (burger) {
         burger.setAttribute('aria-expanded', on ? 'true' : 'false');
         burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');

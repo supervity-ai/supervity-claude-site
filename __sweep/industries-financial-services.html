@@ -1,0 +1,1079 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body><!-- Supervity navbar — single-file embed for Webflow.
+     Paste into a Webflow Embed element (or a Code Embed) at the top of the page.
+     Contains style + markup + behaviour; no external files, no dependencies.
+     Logo: served from jsdelivr (the Webflow host does not serve /assets), so it
+     loads on any domain. Paths are root-relative, so this works on every page. -->
+<style>
+@font-face{font-family:'Geologica';font-style:normal;font-weight:400;font-display:swap;src:url(http://localhost:8000/assets/fonts/geologica-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:500;font-display:swap;src:url(http://localhost:8000/assets/fonts/geologica-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:600;font-display:swap;src:url(http://localhost:8000/assets/fonts/geologica-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Funnel Display';font-style:normal;font-weight:400;font-display:swap;src:url(http://localhost:8000/assets/fonts/funnel-display-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Funnel Display';font-style:normal;font-weight:500;font-display:swap;src:url(http://localhost:8000/assets/fonts/funnel-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Funnel Display';font-style:normal;font-weight:600;font-display:swap;src:url(http://localhost:8000/assets/fonts/funnel-display-latin-600-normal.woff2) format('woff2')}
+/* ==========================================================================
+   Supervity navbar — light theme, megamenu layout
+
+   Self-contained: every rule is scoped under .svnb so it can be dropped into
+   Webflow (or any page) without touching existing styles.
+
+   Structure
+     .svnb                    sticky root (bar + panels + mobile drawer)
+       .svnb-bar              the 64px bar: logo | links | CTA + burger
+       .svnb-panels           megamenu, one .svnb-panel per dropdown, dropped to
+                              the bottom edge of the bar like a sheet
+       .svnb-mob              mobile drawer (accordions)
+       .svnb-scrim            dim layer behind the mobile drawer
+
+   Colours are the site's original nav theme: white bar (#FFFFFF) with
+   rgba(255,255,255,.86) + blur over content, #E4E7EE hairlines, #2A2D36 links,
+   #141A42 CTA, #141A42 headings, #5E6373 body, #8A90A2 group labels,
+   #4F5FE0 accents, #F4F5FF hover.
+   ========================================================================== */
+
+.svnb {
+  --svnb-bg: #ffffff;
+  --svnb-ink: #2a2d36;
+  --svnb-ink-strong: #141a42;
+  --svnb-body: #5e6373;
+  --svnb-mut: #5e6373;
+  --svnb-dim: #8a90a2;
+  --svnb-line: #e4e7ee;
+  --svnb-line-2: #eef0f5;
+  --svnb-hover: #eef0fb;
+  --svnb-cta: #141a42;
+  --svnb-cta-h: #262e66;
+  --svnb-accent: #4f5fe0;
+  --svnb-font: 'Geologica', system-ui, -apple-system, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --svnb-display: 'Funnel Display', 'Geologica', system-ui, sans-serif;
+  --svnb-h: 68px;
+  --svnb-max: 1360px;
+  position: sticky;
+  top: 0;
+  /* sticky only holds while the element's containing block is on screen. In a
+     Webflow Code Embed the wrapper (.w-embed) is exactly as tall as the bar, so
+     sticky has nowhere to travel. Lifting those ancestors to full page height
+     gives the sticky bar a track to slide along. */
+  align-self: flex-start;
+  z-index: 1000;
+  /* NB: no backdrop-filter here. A filter on the root would make it a containing
+     block for the position: fixed mobile drawer below. The blur lives on the bar. */
+  background: transparent;
+  color: var(--svnb-ink);
+  font-family: var(--svnb-font);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  width: 100%;
+  isolation: isolate;
+}
+/* Webflow Code Embeds wrap the markup in a `.w-embed` div that is exactly as tall
+   as the bar, which leaves a sticky child nowhere to stick. `display: contents`
+   takes that wrapper out of layout so the sticky bar rides the page instead.
+   Same for any other single-child wrapper the embed may be pasted into. */
+.svnb-root-fix {
+  display: contents !important;
+}
+.svnb *,
+.svnb *::before,
+.svnb *::after { box-sizing: border-box; }
+.svnb a { text-decoration: none; color: inherit; }
+.svnb button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.svnb svg { display: block; }
+.svnb :focus-visible { outline: 2px solid var(--svnb-accent); outline-offset: 2px; border-radius: 6px; }
+
+/* ------------------------------------------------------------------ bar */
+.svnb-bar {
+  position: relative;
+  z-index: 1001; /* stays clickable above the scrim (997) and drawer (999) */
+  display: flex;
+  align-items: center;
+  height: var(--svnb-h);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--svnb-line);
+}
+.svnb-in {
+  width: 100%;
+  max-width: var(--svnb-max);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.4vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  height: 100%;
+}
+.svnb-logo { display: flex; align-items: center; flex: none; }
+.svnb-logo img { display: block; height: 28px; width: auto; }
+.svnb-logo:hover { opacity: 0.86; }
+
+/* top-level links: the site's original pill buttons (40px, 10px radius) */
+.svnb-nav { display: flex; align-items: center; gap: 4px; min-width: 0; margin-left: clamp(4px, 1.2vw, 18px); }
+.svnb-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--svnb-ink);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.svnb-item:hover { background: var(--svnb-hover); color: var(--svnb-ink-strong); }
+.svnb-item.is-open { background: transparent; color: var(--svnb-ink-strong); }
+.svnb-item.is-open::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -15px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--svnb-accent);
+}
+.svnb-caret {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+  transition: transform 0.22s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.15s ease;
+}
+.svnb-item.is-open .svnb-caret { transform: rotate(180deg); opacity: 1; }
+
+.svnb-right { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
+.svnb .svnb-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--svnb-cta);
+  color: #ffffff;
+  font-family: var(--svnb-font);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.svnb .svnb-cta:hover { background: var(--svnb-cta-h); color: #ffffff; }
+
+.svnb-burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--svnb-line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--svnb-ink-strong);
+}
+.svnb-burger:hover { background: #f7f8fc; }
+.svnb-burger svg { width: 20px; height: 20px; }
+
+/* ------------------------------------------------------------------ megamenu */
+.svnb-panels {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--svnb-line);
+  box-shadow: 0 26px 60px -24px rgba(20, 26, 66, 0.22);
+}
+.svnb-panel[hidden] { display: none; }
+.svnb-grid {
+  width: 100%;
+  max-width: var(--svnb-max);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.4vw, 32px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+.svnb-col {
+  padding: 26px 32px 30px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--svnb-line-2);
+}
+.svnb-col:first-child { padding-left: 0; }
+.svnb-col:last-child { border-right: 0; padding-right: 0; }
+.svnb-gl {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--svnb-dim);
+  margin: 0 0 12px;
+}
+
+/* featured link: title + arrow, one-line description underneath */
+.svnb-f { display: block; padding: 4px 0; }
+.svnb-fh { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.svnb-fh b {
+  font-family: var(--svnb-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--svnb-ink-strong);
+  transition: color 0.15s ease;
+}
+.svnb-fh svg { width: 15px; height: 15px; flex: none; color: var(--svnb-dim); transition: transform 0.2s ease, color 0.2s ease; }
+.svnb-fd { display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--svnb-body); max-width: 32ch; }
+.svnb-f:hover .svnb-fh b { color: var(--svnb-accent); }
+.svnb-f:hover .svnb-fh svg { transform: translateX(3px); color: var(--svnb-accent); }
+/* row hover, the same tint the old dropdowns used */
+.svnb-f,
+.svnb-list a,
+.svnb-tile { border-radius: 10px; }
+.svnb-f:hover { background: #f7f8fd; margin: 0 -10px; padding: 4px 10px; }
+
+/* secondary links */
+.svnb-list { display: flex; flex-direction: column; margin-top: 16px; }
+.svnb-col.has-label .svnb-list { margin-top: 0; }
+.svnb-list a {
+  display: block;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  color: var(--svnb-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.svnb-list a:hover { background: #f4f5ff; color: var(--svnb-ink-strong); }
+.svnb-list a small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--svnb-mut); line-height: 1.45; }
+.svnb-sep { height: 1px; background: var(--svnb-line-2); margin: 14px -10px 10px; }
+
+.svnb-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px;
+  margin: 0 -10px;
+  border-radius: 10px;
+  font-family: var(--svnb-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--svnb-ink-strong);
+  transition: background 0.14s ease;
+}
+.svnb-more svg { width: 15px; height: 15px; color: var(--svnb-dim); transition: transform 0.2s ease, color 0.2s ease; }
+.svnb-more:hover { background: #f4f5ff; }
+.svnb-more:hover svg { transform: translateX(3px); color: var(--svnb-accent); }
+
+/* promo tile on the right-hand column */
+.svnb-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--svnb-line);
+  background: linear-gradient(160deg, #f7f8fd 0%, #eef2fd 100%);
+  color: var(--svnb-ink-strong);
+  transition: border-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.svnb-tile:hover { border-color: #c9d2f5; box-shadow: 0 12px 28px -18px rgba(20, 26, 66, 0.4); }
+.svnb-tile-k {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--svnb-accent);
+}
+.svnb-tile-t { font-family: var(--svnb-display); font-size: 19px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.svnb-tile-d { font-size: 13.5px; line-height: 1.5; color: var(--svnb-body); }
+.svnb-tile-l { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--svnb-accent); }
+.svnb-tile-l svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+.svnb-tile:hover .svnb-tile-l svg { transform: translateX(3px); }
+
+/* ------------------------------------------------------------------ mobile drawer */
+.svnb-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 66, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 997;
+}
+.svnb.is-mob .svnb-scrim { opacity: 1; pointer-events: auto; }
+.svnb-mob {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--svnb-h);
+  bottom: 0;
+  z-index: 999;
+  background: #ffffff;
+  border-top: 1px solid var(--svnb-line);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 6px clamp(16px, 4vw, 28px) calc(44px + env(safe-area-inset-bottom, 0px));
+  display: none;
+}
+.svnb-mob-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 calc(-1 * clamp(16px, 4vw, 28px)) 4px;
+  padding: 10px clamp(16px, 4vw, 28px);
+  background: #ffffff;
+  border-bottom: 1px solid var(--svnb-line-2);
+}
+.svnb-mob-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--svnb-line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--svnb-ink-strong);
+  font: 500 14px/1 var(--svnb-font);
+  cursor: pointer;
+}
+.svnb-mob-close:hover { background: var(--svnb-hover); }
+.svnb-mob-close svg { width: 17px; height: 17px; }
+.svnb.is-mob .svnb-mob { display: block; }
+.svnb-mob-link,
+.svnb-mob-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  text-align: left;
+  color: var(--svnb-ink-strong);
+  font-size: 17px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--svnb-line-2);
+}
+.svnb-mob-btn .svnb-caret { width: 14px; height: 14px; }
+.svnb-mob-btn[aria-expanded='true'] .svnb-caret { transform: rotate(180deg); }
+.svnb-mob-sec { padding: 2px 20px 8px; border-bottom: 1px solid var(--svnb-line-2); }
+.svnb-mob-sec[hidden] { display: none; }
+.svnb-mob-gl {
+  margin: 16px 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--svnb-dim);
+}
+.svnb-mob-sec a {
+  display: block;
+  padding: 11px 0;
+  color: var(--svnb-ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.svnb-mob-sec a:hover { color: var(--svnb-accent); }
+.svnb-mob-sec .svnb-fd { margin-top: 0; }
+.svnb .svnb-mob-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 22px 0 0;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--svnb-cta);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ breakpoints */
+@media (max-width: 1180px) {
+  .svnb-nav, .svnb-panels { display: none; }
+  .svnb-burger { display: inline-flex; }
+}
+@media (min-width: 1181px) {
+  .svnb-mob, .svnb-scrim { display: none !important; }
+}
+@media (max-width: 760px) {
+  .svnb-logo img { height: 24px; }
+}
+@media (max-width: 480px) {
+  .svnb .svnb-cta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svnb *, .svnb *::before, .svnb *::after { transition: none !important; animation: none !important; }
+}
+
+/* body scroll lock while the mobile drawer is open */
+html.svnb-lock, html.svnb-lock body { overflow: hidden; }
+
+/* two-column library list inside the Resources panel */
+.svnb-list.svnb-cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; }
+.svnb-list.svnb-cols2 a { margin: 0; padding: 6px 10px; font-size: 14px; }
+</style>
+
+<div class="svnb" data-svnb>
+  <div class="svnb-bar">
+    <div class="svnb-in">
+      <a class="svnb-logo" href="/" aria-label="Supervity home">
+        <img src="http://localhost:8000/assets/img/supervity-logo.png" alt="Supervity" width="106" height="28" />
+      </a>
+
+      <nav class="svnb-nav" aria-label="Main">
+        <button class="svnb-item" type="button" data-svnb-item="dimension" aria-expanded="false" aria-controls="svnb-p-dimension">AI Dimension<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <button class="svnb-item" type="button" data-svnb-item="products" aria-expanded="false" aria-controls="svnb-p-products">Products<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <button class="svnb-item" type="button" data-svnb-item="industries" aria-expanded="false" aria-controls="svnb-p-industries">Industries<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <button class="svnb-item" type="button" data-svnb-item="why" aria-expanded="false" aria-controls="svnb-p-why">Why Supervity<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+        <a class="svnb-item" href="/customers/">Customers</a>
+        <a class="svnb-item" href="/pricing/">Pricing</a>
+
+        <button class="svnb-item" type="button" data-svnb-item="resources" aria-expanded="false" aria-controls="svnb-p-resources">Resources<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </nav>
+
+      <div class="svnb-right">
+        <a class="svnb-cta" href="/roi-workshop/">Book a workshop</a>
+        <button class="svnb-burger" type="button" data-svnb-burger aria-label="Open menu" aria-expanded="false" aria-controls="svnb-mob">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="svnb-panels">
+    <div class="svnb-panel" id="svnb-p-dimension" data-svnb-panel="dimension" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col">
+          <p class="svnb-gl">Supervity AI Dimension</p>
+          <a class="svnb-f" href="/ai-dimension/">
+            <span class="svnb-fh"><b>Overview</b><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="svnb-fd">The system of execution for sovereign enterprises</span>
+          </a>
+          <div class="svnb-list">
+            <a href="/ai-dimension/#tour">Product tour</a>
+            <a href="/ai-dimension/auto-graph/">The Auto Graph</a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Build and connect</p>
+          <div class="svnb-list">
+            <a href="/integrations/">Works with <small>SAP, Oracle, Workday, Databricks, Snowflake and others</small></a>
+            <a href="/trust-center/">Trust Center <small>SOC 1 Type II, SOC 2 Type II and ISO 27001</small></a>
+            <a href="/developers/">Developers</a>
+          </div>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/ai-dimension/#tour">
+            <span class="svnb-tile-k">Product tour</span>
+            <span class="svnb-tile-t">See the AI Dimension at work</span>
+            <span class="svnb-tile-d">Auto Workbench, Auto Policies, the Auto Graph and the console.</span>
+            <span class="svnb-tile-l">Take the tour <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svnb-panel" id="svnb-p-products" data-svnb-panel="products" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Sovereign Auto Apps</p>
+          <div class="svnb-list">
+            <a href="/products/order-to-cash/">Order-to-Cash</a>
+            <a href="/products/procure-to-pay/">Procure-to-Pay</a>
+            <a href="/products/supply-chain/">Supply Chain</a>
+            <a href="/products/finance/">Finance</a>
+            <a href="/products/hr/">HR</a>
+            <a href="/products/it/">IT</a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Sovereign Code Factory</p>
+          <a class="svnb-f" href="/products/auto-code-factory/">
+            <span class="svnb-fh"><b>Auto Code</b><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="svnb-fd">Build, extend and modernize AI-native apps on your infrastructure</span>
+          </a>
+          <div class="svnb-list">
+            <a href="/products/">All Auto Apps <small>Auto Apps by department</small></a>
+          </div>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/products/">
+            <span class="svnb-tile-k">Auto Apps</span>
+            <span class="svnb-tile-t">One department at a time</span>
+            <span class="svnb-tile-d">Start with a single Auto App in P2P, O2C or Finance and add blocks as they pay back.</span>
+            <span class="svnb-tile-l">All Auto Apps <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svnb-panel" id="svnb-p-industries" data-svnb-panel="industries" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Sovereign industries</p>
+          <div class="svnb-list">
+            <a href="/industries/defense-government/">Defense and Government</a>
+            <a href="/industries/energy-utilities/">Energy and Utilities</a>
+            <a href="/industries/financial-services/">Financial Services</a>
+            <a href="/industries/manufacturing/">Manufacturing</a>
+            <a href="/industries/pharma-life-sciences/">Pharma and Life Sciences</a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Core industries</p>
+          <div class="svnb-list">
+            <a href="/industries/building-materials/">Building Materials</a>
+            <a href="/industries/consumer-goods-retail/">Consumer Goods and Retail</a>
+            <a href="/industries/real-estate-infrastructure/">Real Estate and Infrastructure</a>
+          </div>
+          <div class="svnb-sep"></div>
+          <a class="svnb-more" href="/industries/">
+            <span>All industries</span><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/industries/">
+            <span class="svnb-tile-k">Industries</span>
+            <span class="svnb-tile-t">Deployed where sovereignty matters</span>
+            <span class="svnb-tile-d">Government, energy, financial services, manufacturing and core industries.</span>
+            <span class="svnb-tile-l">All industries <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svnb-panel" id="svnb-p-why" data-svnb-panel="why" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Why Supervity</p>
+          <a class="svnb-f" href="/why-owned-ai/">
+            <span class="svnb-fh"><b>Why owned AI</b><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="svnb-fd">Deployment on infrastructure and models you choose</span>
+          </a>
+          <div class="svnb-list">
+            <a href="/compare/">Compare <small>Palantir, Celonis, data platforms and building your own</small></a>
+            <a href="/autopilot-delivery-program/">AutoPilot <small>First department live in about 90 days</small></a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">For leaders</p>
+          <div class="svnb-list">
+            <a href="/leaders/">CIO, CTO and CAIO</a>
+            <a href="/leaders/">CFO</a>
+            <a href="/leaders/">COO</a>
+            <a href="/leaders/">CEO</a>
+          </div>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/ai-assessment/">
+            <span class="svnb-tile-k">Assessment</span>
+            <span class="svnb-tile-t">Find your AI maturity level</span>
+            <span class="svnb-tile-d">Six questions, about 10 minutes, a tailored read-out at the end.</span>
+            <span class="svnb-tile-l">Start the assessment <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svnb-panel" id="svnb-p-resources" data-svnb-panel="resources" hidden>
+      <div class="svnb-grid">
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Resources</p>
+          <a class="svnb-f" href="/manifesto/">
+            <span class="svnb-fh"><b>The self-improving enterprise</b><svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="svnb-fd">Our point of view</span>
+          </a>
+          <div class="svnb-list">
+            <a href="/ai-assessment/">Find your AI maturity level <small>Six questions, about 10 minutes</small></a>
+          </div>
+          <div class="svnb-sep"></div>
+          <p class="svnb-gl">Library</p>
+          <div class="svnb-list svnb-cols2">
+            <a href="https://www.supervity.ai/blog">Blogs</a>
+            <a href="https://out-of-office-supervity.beehiiv.com/">Newsletter</a>
+            <a href="https://www.supervity.ai/webinar">Webinars</a>
+            <a href="https://www.supervity.ai/events">Events</a>
+            <a href="https://www.supervity.ai/autopilot-hackathons">Hackathons</a>
+            <a href="https://www.supervity.ai/ai-bootcamp">AI Bootcamp</a>
+            <a href="https://www.supervity.ai/news">News</a>
+            <a href="https://www.supervity.ai/podcasts">Podcast</a>
+            <a href="https://www.supervity.ai/case-study">Case Study</a>
+            <a href="https://www.supervity.ai/whitepapers">Whitepaper</a>
+            <a href="https://www.supervity.ai/ai-platform-comparison">Comparison</a>
+          </div>
+        </div>
+        <div class="svnb-col has-label">
+          <p class="svnb-gl">Company</p>
+          <div class="svnb-list">
+            <a href="/about/">About</a>
+            <a href="https://www.supervity.ai/careers">Careers</a>
+            <a href="/about/#news">Newsroom</a>
+          </div>
+        </div>
+        <div class="svnb-col">
+          <a class="svnb-tile" href="/ai-assessment/">
+            <span class="svnb-tile-k">Assessment</span>
+            <span class="svnb-tile-t">Find your AI maturity level</span>
+            <span class="svnb-tile-d">Six questions, about 10 minutes, a tailored read-out at the end.</span>
+            <span class="svnb-tile-l">Start the assessment <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="svnb-scrim" data-svnb-scrim></div>
+  <div class="svnb-mob" id="svnb-mob">
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="dimension" aria-expanded="false" aria-controls="svnb-m-dimension">AI Dimension<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-dimension" data-svnb-mob-sec="dimension" hidden>
+      <p class="svnb-mob-gl">Supervity AI Dimension</p>
+      <a href="/ai-dimension/">Overview</a>
+      <a href="/ai-dimension/#tour">Product tour</a>
+      <a href="/ai-dimension/auto-graph/">The Auto Graph</a>
+      <p class="svnb-mob-gl">Build and connect</p>
+      <a href="/integrations/">Works with</a>
+      <a href="/trust-center/">Trust Center</a>
+      <a href="/developers/">Developers</a>
+    </div>
+
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="products" aria-expanded="false" aria-controls="svnb-m-products">Products<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-products" data-svnb-mob-sec="products" hidden>
+      <p class="svnb-mob-gl">Sovereign Auto Apps</p>
+      <a href="/products/order-to-cash/">Order-to-Cash</a>
+      <a href="/products/procure-to-pay/">Procure-to-Pay</a>
+      <a href="/products/supply-chain/">Supply Chain</a>
+      <a href="/products/finance/">Finance</a>
+      <a href="/products/hr/">HR</a>
+      <a href="/products/it/">IT</a>
+      <p class="svnb-mob-gl">Sovereign Code Factory</p>
+      <a href="/products/auto-code-factory/">Auto Code</a>
+      <a href="/products/">All Auto Apps</a>
+    </div>
+
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="industries" aria-expanded="false" aria-controls="svnb-m-industries">Industries<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-industries" data-svnb-mob-sec="industries" hidden>
+      <p class="svnb-mob-gl">Sovereign industries</p>
+      <a href="/industries/defense-government/">Defense and Government</a>
+      <a href="/industries/energy-utilities/">Energy and Utilities</a>
+      <a href="/industries/financial-services/">Financial Services</a>
+      <a href="/industries/manufacturing/">Manufacturing</a>
+      <a href="/industries/pharma-life-sciences/">Pharma and Life Sciences</a>
+      <p class="svnb-mob-gl">Core industries</p>
+      <a href="/industries/building-materials/">Building Materials</a>
+      <a href="/industries/consumer-goods-retail/">Consumer Goods and Retail</a>
+      <a href="/industries/real-estate-infrastructure/">Real Estate and Infrastructure</a>
+      <a href="/industries/">All industries</a>
+    </div>
+
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="why" aria-expanded="false" aria-controls="svnb-m-why">Why Supervity<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-why" data-svnb-mob-sec="why" hidden>
+      <p class="svnb-mob-gl">Why Supervity</p>
+      <a href="/why-owned-ai/">Why owned AI</a>
+      <a href="/compare/">Compare</a>
+      <a href="/autopilot-delivery-program/">AutoPilot</a>
+      <p class="svnb-mob-gl">For leaders</p>
+      <a href="/leaders/">CIO, CTO and CAIO</a>
+      <a href="/leaders/">CFO</a>
+      <a href="/leaders/">COO</a>
+      <a href="/leaders/">CEO</a>
+    </div>
+
+    <a class="svnb-mob-link" href="/customers/">Customers</a>
+    <a class="svnb-mob-link" href="/pricing/">Pricing</a>
+
+    <button class="svnb-mob-btn" type="button" data-svnb-mob-btn="resources" aria-expanded="false" aria-controls="svnb-m-resources">Resources<svg class="svnb-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 5.5 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="svnb-mob-sec" id="svnb-m-resources" data-svnb-mob-sec="resources" hidden>
+      <p class="svnb-mob-gl">Resources</p>
+      <a href="/manifesto/">The self-improving enterprise</a>
+      <a href="/ai-assessment/">Find your AI maturity level</a>
+      <p class="svnb-mob-gl">Library</p>
+      <a href="https://www.supervity.ai/blog">Blogs</a>
+      <a href="https://out-of-office-supervity.beehiiv.com/">Newsletter</a>
+      <a href="https://www.supervity.ai/webinar">Webinars</a>
+      <a href="https://www.supervity.ai/events">Events</a>
+      <a href="https://www.supervity.ai/autopilot-hackathons">Hackathons</a>
+      <a href="https://www.supervity.ai/ai-bootcamp">AI Bootcamp</a>
+      <a href="https://www.supervity.ai/news">News</a>
+      <a href="https://www.supervity.ai/podcasts">Podcast</a>
+      <a href="https://www.supervity.ai/case-study">Case Study</a>
+      <a href="https://www.supervity.ai/whitepapers">Whitepaper</a>
+      <a href="https://www.supervity.ai/ai-platform-comparison">Comparison</a>
+      <p class="svnb-mob-gl">Company</p>
+      <a href="/about/">About</a>
+      <a href="https://www.supervity.ai/careers">Careers</a>
+      <a href="/about/#news">Newsroom</a>
+    </div>
+
+    <a class="svnb-mob-cta" href="/roi-workshop/">Book a workshop</a>
+  </div>
+</div>
+
+<script>
+/* Supervity navbar — behaviour
+   No dependencies. Finds every [data-svnb] root (so the same file can be reused
+   for more than one embed) and wires:
+     - desktop megamenu: hover (pointer devices) + click toggle, one open at a
+       time, Escape / outside click / focus-out closes, aria-expanded kept in sync
+     - mobile drawer: burger toggles the drawer + scroll lock, accordions for
+       each section, Escape closes, resizing back to desktop resets everything
+   Markup contract (see navbar.html):
+     [data-svnb]                 root
+       [data-svnb-item="key"]    trigger (button) for panel "key"
+       [data-svnb-panel="key"]   panel
+       [data-svnb-burger]        mobile menu button
+       [data-svnb-scrim]         scrim behind the mobile drawer
+       [data-svnb-mob-sec="key"] mobile accordion section
+*/
+(function () {
+  'use strict';
+
+  var DESKTOP = 1181; // keep in sync with navbar.css
+  var HOVER_DELAY = 60;
+
+  function init(root) {
+    if (root.dataset.svnbReady) return;
+    root.dataset.svnbReady = '1';
+
+    var triggers = [].slice.call(root.querySelectorAll('[data-svnb-item]'));
+    var panels = [].slice.call(root.querySelectorAll('[data-svnb-panel]'));
+    var burger = root.querySelector('[data-svnb-burger]');
+    var scrim = root.querySelector('[data-svnb-scrim]');
+    var mobBtns = [].slice.call(root.querySelectorAll('[data-svnb-mob-btn]'));
+
+    /* Webflow wraps a pasted embed in a `.w-embed` div that is only as tall as
+       the bar, so `position: sticky` has nowhere to travel and the bar scrolls
+       away with the page. Any ancestor that exists purely to hold the embed is
+       taken out of layout with `display: contents`, which gives the sticky bar
+       the whole page as its containing block. */
+    function repairSticky() {
+      var el = root.parentElement;
+      while (el && el !== document.body && el !== document.documentElement) {
+        var wraps = false;
+        for (var i = 0; i < el.children.length; i++) {
+          var c = el.children[i];
+          if (c === root || c.contains(root)) {
+            wraps = true;
+            continue;
+          }
+          var t = c.tagName;
+          if (t === 'STYLE' || t === 'SCRIPT' || t === 'LINK' || t === 'TEMPLATE' || t === 'NOSCRIPT')
+            continue;
+          if (!c.textContent.trim() && !c.children.length && !c.getAttribute('src')) continue;
+          return; /* a real sibling: this ancestor is page content, leave it alone */
+        }
+        if (!wraps) return;
+        el.classList.add('svnb-root-fix');
+        el = el.parentElement;
+      }
+    }
+    repairSticky();
+
+    var openKey = null;
+    var hoverTimer = null;
+    var hoverOk = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    function isDesktop() {
+      return window.innerWidth >= DESKTOP;
+    }
+
+    /* ---------------- desktop megamenu ---------------- */
+    function closePanel() {
+      if (openKey === null) return;
+      openKey = null;
+      root.classList.remove('is-open');
+      triggers.forEach(function (t) {
+        t.classList.remove('is-open');
+        t.setAttribute('aria-expanded', 'false');
+      });
+      panels.forEach(function (p) { p.hidden = true; });
+    }
+
+    function openPanel(key) {
+      if (openKey === key) return;
+      closePanel();
+      openKey = key;
+      root.classList.add('is-open');
+      triggers.forEach(function (t) {
+        var on = t.getAttribute('data-svnb-item') === key;
+        t.classList.toggle('is-open', on);
+        t.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.getAttribute('data-svnb-panel') !== key;
+      });
+    }
+
+    triggers.forEach(function (t) {
+      var key = t.getAttribute('data-svnb-item');
+
+      t.addEventListener('click', function (e) {
+        // plain links (no panel) navigate; only dropdown triggers toggle
+        if (!t.hasAttribute('aria-expanded')) return;
+        e.preventDefault();
+        if (openKey === key) closePanel();
+        else openPanel(key);
+      });
+
+      t.addEventListener('pointerenter', function () {
+        if (!isDesktop() || !hoverOk.matches) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(function () { openPanel(key); }, openKey === null ? HOVER_DELAY : 0);
+      });
+      t.addEventListener('pointerleave', function () {
+        if (!isDesktop() || !hoverOk.matches) return;
+        clearTimeout(hoverTimer);
+        if (openKey === key) {
+          hoverTimer = setTimeout(function () {
+            if (!root.matches(':hover')) closePanel();
+          }, 140);
+        }
+      });
+
+      // keyboard: Enter/Space toggles (native for <button>), ArrowDown opens,
+      // ArrowUp/Down move between top-level items while a panel is open
+      t.addEventListener('keydown', function (e) {
+        if (!t.hasAttribute('aria-expanded')) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); openPanel(key); focusFirstIn(key); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); closePanel(); }
+      });
+    });
+
+    function focusFirstIn(key) {
+      var p = root.querySelector('[data-svnb-panel="' + key + '"]');
+      var first = p && p.querySelector('a, button');
+      if (first) first.focus({ preventScroll: true });
+    }
+
+    // keep the panel open while the pointer/focus is inside it
+    panels.forEach(function (p) {
+      p.addEventListener('pointerleave', function () {
+        if (!isDesktop() || !hoverOk.matches) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(function () {
+          if (!root.matches(':hover') && !p.contains(document.activeElement)) closePanel();
+        }, 140);
+      });
+      p.addEventListener('focusout', function (e) {
+        if (!isDesktop()) return;
+        var next = e.relatedTarget;
+        if (next && !p.contains(next) && !root.querySelector('.svnb-nav').contains(next)) closePanel();
+      });
+    });
+
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (openKey !== null) {
+          var t = root.querySelector('[data-svnb-item="' + openKey + '"]');
+          closePanel();
+          if (t) t.focus({ preventScroll: true });
+        } else if (root.classList.contains('is-mob')) {
+          setMobile(false);
+        }
+      }
+    });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (openKey !== null && !root.contains(e.target)) closePanel();
+    });
+
+    /* ---------------- mobile drawer ---------------- */
+    var mobDrawer = root.querySelector('.svnb-mob');
+    var mobClose = root.querySelector('[data-svnb-mob-close]');
+
+    // burger glyph: three bars when closed, an X when the drawer is open
+    var BURGER_OPEN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    var BURGER_CLOSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+    // every page gets a visible Close control inside the drawer, injected once
+    if (mobDrawer && !mobClose) {
+      var head = document.createElement('div');
+      head.className = 'svnb-mob-head';
+      mobClose = document.createElement('button');
+      mobClose.type = 'button';
+      mobClose.className = 'svnb-mob-close';
+      mobClose.setAttribute('data-svnb-mob-close', '');
+      mobClose.setAttribute('aria-label', 'Close menu');
+      mobClose.innerHTML =
+        BURGER_CLOSE + '<span>Close</span>';
+      head.appendChild(mobClose);
+      mobDrawer.insertBefore(head, mobDrawer.firstChild);
+    }
+    if (mobClose) {
+      mobClose.addEventListener('click', function () {
+        setMobile(false);
+        if (burger) burger.focus({ preventScroll: true });
+      });
+    }
+
+    /* overflow:hidden on html/body is enough on desktop but iOS Safari keeps
+       scrolling the page behind a fixed drawer. Pin the body with a negative
+       top offset instead, then restore the scroll position on close. */
+    var lockY = 0;
+    function lockScroll(on) {
+      var de = document.documentElement,
+        body = document.body;
+      de.classList.toggle('svnb-lock', on);
+      if (on) {
+        lockY = window.pageYOffset || de.scrollTop || 0;
+        body.style.position = 'fixed';
+        body.style.top = -lockY + 'px';
+        body.style.left = '0';
+        body.style.right = '0';
+        body.style.width = '100%';
+      } else if (body.style.position === 'fixed') {
+        body.style.position = '';
+        body.style.top = '';
+        body.style.left = '';
+        body.style.right = '';
+        body.style.width = '';
+        window.scrollTo(0, lockY);
+      }
+    }
+
+    function setMobile(on) {
+      root.classList.toggle('is-mob', on);
+      lockScroll(on);
+      if (burger) {
+        burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+        burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+        burger.innerHTML = on ? BURGER_CLOSE : BURGER_OPEN;
+      }
+      if (mobDrawer) mobDrawer.scrollTop = 0;
+      if (!on) closeAllMobSections();
+    }
+
+    function closeAllMobSections() {
+      mobBtns.forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        var sec = root.querySelector('[data-svnb-mob-sec="' + b.getAttribute('data-svnb-mob-btn') + '"]');
+        if (sec) sec.hidden = true;
+      });
+    }
+
+    if (burger) {
+      burger.addEventListener('click', function () {
+        setMobile(!root.classList.contains('is-mob'));
+      });
+    }
+    if (scrim) scrim.addEventListener('click', function () { setMobile(false); });
+
+    mobBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-svnb-mob-btn');
+        var sec = root.querySelector('[data-svnb-mob-sec="' + key + '"]');
+        var willOpen = b.getAttribute('aria-expanded') !== 'true';
+        closeAllMobSections();
+        if (willOpen && sec) {
+          b.setAttribute('aria-expanded', 'true');
+          sec.hidden = false;
+        }
+      });
+    });
+
+    // leave the drawer when the viewport grows past the breakpoint
+    var raf = 0;
+    window.addEventListener('resize', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        if (isDesktop()) {
+          if (root.classList.contains('is-mob')) setMobile(false);
+          closePanel();
+        }
+      });
+    }, { passive: true });
+
+    // a link inside the mobile drawer closes it
+    [].forEach.call(root.querySelectorAll('.svnb-mob a'), function (a) {
+      a.addEventListener('click', function () {
+        if (root.classList.contains('is-mob')) setMobile(false);
+      });
+    });
+
+    // start closed, whatever the markup defaulted to
+    closePanel();
+  }
+
+  function boot() {
+    [].forEach.call(document.querySelectorAll('[data-svnb]'), init);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<main style="min-height:40vh;padding:24px"><h1>Host page</h1></main><!-- Supervity · industries-financial-services — Webflow embed (Code Embed). Markup + styles + behaviour, no iframes; assets on cdn.jsdelivr.net -->
+<style>.svx{color:#1c2333;-webkit-font-smoothing:antialiased;background:#f6f7fb;font-family:Geologica,system-ui,sans-serif;overflow-x:clip}@font-face{font-family:Geologica;font-style:normal;font-weight:400;font-display:swap;src:url(http://localhost:8000/assets/fonts/geologica-latin-400-normal.woff2)format("woff2")}@font-face{font-family:Geologica;font-style:normal;font-weight:500;font-display:swap;src:url(http://localhost:8000/assets/fonts/geologica-latin-500-normal.woff2)format("woff2")}@font-face{font-family:Geologica;font-style:normal;font-weight:600;font-display:swap;src:url(http://localhost:8000/assets/fonts/geologica-latin-600-normal.woff2)format("woff2")}@font-face{font-family:Geologica;font-style:normal;font-weight:700;font-display:swap;src:url(http://localhost:8000/assets/fonts/geologica-latin-700-normal.woff2)format("woff2")}@font-face{font-family:Funnel Display;font-style:normal;font-weight:400;font-display:swap;src:url(http://localhost:8000/assets/fonts/funnel-display-latin-400-normal.woff2)format("woff2")}@font-face{font-family:Funnel Display;font-style:normal;font-weight:500;font-display:swap;src:url(http://localhost:8000/assets/fonts/funnel-display-latin-500-normal.woff2)format("woff2")}@font-face{font-family:Funnel Display;font-style:normal;font-weight:600;font-display:swap;src:url(http://localhost:8000/assets/fonts/funnel-display-latin-600-normal.woff2)format("woff2")}@font-face{font-family:Funnel Display;font-style:normal;font-weight:700;font-display:swap;src:url(http://localhost:8000/assets/fonts/funnel-display-latin-700-normal.woff2)format("woff2")}.svx a{color:#4f5fe0;text-decoration:none}.svx .svx-w{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 40px}.svx .svx-sec{padding:112px 0}.svx .svx-bg-w{background:#fff}.svx .svx-bg-n .svx-h2{color:#fff}.svx .svx-bg-n .svx-lead,.svx .svx-bg-n .svx-txt{color:#ffffffbd}.svx .svx-herobg{background:radial-gradient(55% 60% at 8% 0,#fce8dc 0%,#fce8dc00 70%),radial-gradient(50% 60% at 92% 4%,#dce3ff 0%,#dce3ff00 70%),radial-gradient(40% 50% at 50% 100%,#efe9fb 0%,#efe9fb00 70%),#f6f7fb}.svx .svx-eb{letter-spacing:.12em;text-transform:uppercase;color:#5e6373;box-sizing:border-box;white-space:nowrap;background:#fff;border:1px solid #e4e7ee;border-radius:999px;align-items:center;gap:8px;height:30px;padding:0 14px;font-size:12px;font-weight:600;display:inline-flex}.svx .svx-stack>.svx-eb{align-self:flex-start}.svx .svx-stack[style*=text-align\:center]>.svx-eb,.svx .svx-stack[style*=align-items\:center]>.svx-eb{align-self:center}.svx .svx-bg-n .svx-eb{color:#cad9ff;background:#ffffff0f;border-color:#ffffff2e}.svx .svx-h1s{letter-spacing:-.02em;color:#141a42;margin:0;font-family:Funnel Display,sans-serif;font-size:60px;font-weight:600;line-height:1.04}.svx .svx-h2{letter-spacing:-.02em;color:#141a42;margin:0;font-family:Funnel Display,sans-serif;font-size:48px;font-weight:600;line-height:1.08}.svx .svx-h4{color:#141a42;margin:0;font-family:Geologica,sans-serif;font-size:17px;font-weight:600;line-height:1.35}.svx .svx-lead{color:#5e6373;margin:0;font-size:20px;line-height:1.6}.svx .svx-txt{color:#5e6373;margin:0;font-size:16px;line-height:1.65}.svx .svx-sm{color:#6b7183;margin:0;font-size:14px;line-height:1.55}.svx .svx-hl{color:#4f5fe0}.svx .svx-bg-n .svx-hl{color:#9fb0ff}.svx .svx-kick{color:#4f5fe0;letter-spacing:.02em;font-family:Funnel Display,sans-serif;font-size:15px;font-weight:600}.svx .svx-card{box-sizing:border-box;background:#fff;border:1px solid #e4e7ee;border-radius:24px;box-shadow:0 1px 2px #1113170a,0 12px 32px #141a420f}.svx a.svx-card{color:inherit;transition:transform .2s,box-shadow .2s;display:block}.svx a.svx-card:hover{transform:translateY(-3px);box-shadow:0 1px 2px #1113170a,0 18px 44px #141a421f}.svx .svx-g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;display:grid}.svx .svx-g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;display:grid}.svx .svx-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:72px;display:grid}.svx .svx-split.svx-r>:first-child{order:2}.svx .svx-split.svx-wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.svx .svx-stack{flex-direction:column;display:flex}.svx .svx-row{flex-wrap:wrap;align-items:center;display:flex}.svx .svx-btn{color:#fff;white-space:nowrap;box-sizing:border-box;background:#141a42;border:1px solid #141a42;border-radius:12px;justify-content:center;align-items:center;gap:8px;height:50px;padding:0 24px;font-family:Geologica,sans-serif;font-size:15px;font-weight:600;transition:background .15s;display:inline-flex}.svx .svx-btn:hover{color:#fff;background:#262e66}.svx .svx-btn.svx-o{color:#141a42;background:#fff;border-color:#d9dde8}.svx .svx-btn.svx-o:hover{color:#141a42;background:#f1f3fa}.svx .svx-btn.svx-l{color:#141a42;background:#fff;border-color:#fff}.svx .svx-btn.svx-l:hover{background:#e8ecff}.svx .svx-btn.svx-ol{color:#fff;background:0 0;border-color:#ffffff5c}.svx .svx-btn.svx-ol:hover{background:#ffffff14}.svx .svx-btn.svx-s{border-radius:10px;height:40px;padding:0 16px;font-size:14px}.svx .svx-lk{color:#4f5fe0;align-items:center;gap:6px;font-size:15px;font-weight:600;display:inline-flex}.svx .svx-lk:hover{color:#2f3cb0}.svx .svx-bg-n .svx-lk{color:#aebbff}.svx .svx-chip{color:#141a42;white-space:normal;box-sizing:border-box;background:#fff;border:1px solid #e4e7ee;border-radius:8px;align-items:center;gap:7px;max-width:100%;min-height:30px;padding:5px 12px;font-size:13px;font-weight:500;line-height:1.35;display:inline-flex}.svx .svx-chip i{border-radius:2px;flex:none;width:8px;height:8px;display:block}.svx .svx-bg-n .svx-chip{color:#fff;background:#ffffff0f;border-color:#ffffff29}.svx .svx-stat{letter-spacing:-.02em;color:#141a42;font-family:Funnel Display,sans-serif;font-size:52px;font-weight:600;line-height:1}.svx .svx-bg-n .svx-stat{color:#fff}.svx .svx-tile{box-sizing:border-box;background:linear-gradient(#f6f7fb,#eef0fb);justify-content:center;align-items:center;height:230px;padding:18px;display:flex}.svx .svx-tile img{width:auto;max-width:100%;height:auto;max-height:100%;display:block}.svx .svx-tile.svx-s{height:180px}.svx .svx-t{border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e4e7ee;border-radius:20px;width:100%;overflow:clip}.svx .svx-t th,.svx .svx-t td{text-align:left;vertical-align:top;color:#3a4152;border-bottom:1px solid #e4e7ee;padding:16px 20px;font-size:15px;line-height:1.5}.svx .svx-t thead th{color:#141a42;background:#f6f7fb;font-size:14px;font-weight:600}.svx .svx-t tbody th{color:#141a42;font-weight:600}.svx .svx-t tbody tr:last-child th,.svx .svx-t tbody tr:last-child td{border-bottom:0}.svx .svx-t .svx-us{background:#f4f5ff}.svx .svx-tw{border-radius:20px;overflow-x:auto}@keyframes mq{0%{transform:translate(0)}to{transform:translate(-50%)}}@media (width<=1024px){.svx .svx-h1s{font-size:48px}.svx .svx-h2{font-size:38px}.svx .svx-sec{padding:88px 0}.svx .svx-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.svx .svx-split,.svx .svx-split.svx-wide{grid-template-columns:minmax(0,1fr);gap:40px}.svx .svx-split.svx-r>:first-child{order:0}}@media (width<=760px){.svx .svx-w{padding:0 20px}.svx .svx-sec{padding:64px 0}.svx .svx-h1s{font-size:36px}.svx .svx-h2{font-size:30px}.svx .svx-lead{font-size:17px}.svx .svx-g2,.svx .svx-g4{grid-template-columns:minmax(0,1fr)}.svx .svx-eb{white-space:normal;height:auto;min-height:30px;padding:6px 14px;line-height:1.3}.svx .svx-t th,.svx .svx-t td{padding:12px;font-size:13px}.svx .svx-stat{font-size:40px}.svx .svx-btn{height:48px;padding:0 18px}}.svx [hidden]{display:none!important}.svx a:focus-visible,.svx button:focus-visible,.svx input:focus-visible,.svx select:focus-visible,.svx textarea:focus-visible{outline-offset:2px;outline:2px solid #4f5fe0}.svx input:invalid:not(:placeholder-shown){border-color:#e15153}.svx img{max-width:100%}.svx .svx-ncta{isolation:isolate;background:#eef1fb;padding:clamp(56px,7vw,104px) 0 clamp(52px,6.4vw,92px);position:relative;overflow:hidden}.svx .svx-ncta-video{z-index:-1;object-fit:cover;opacity:.4;pointer-events:none;width:100%;height:100%;position:absolute;inset:0}@media (prefers-reduced-motion:reduce){.svx .svx-ncta-video{display:none}}.svx .svx-ncta:before{content:"";z-index:-2;background:radial-gradient(62% 120% at 8% 0,#e1e8fd 0%,#e1e8fd00 66%),radial-gradient(58% 120% at 92% 4%,#e7ebfc 0%,#e7ebfc00 64%),radial-gradient(80% 130% at 50% 108%,#e4ebffe6 0%,#e4ebff00 62%),linear-gradient(#edf1fc 0%,#e7ecfb 58%,#e4eafb 100%);position:absolute;inset:0}.svx .svx-ncta-in{text-align:center;width:min(760px,100% - 40px);margin:0 auto}.svx .svx-ncta h2{letter-spacing:-.02em;color:#1b2150;text-wrap:balance;margin:0;font:600 clamp(28px,3.4vw,46px)/1.16 Funnel Display,sans-serif}.svx .svx-ncta p{color:#2e3566;text-wrap:pretty;max-width:40em;margin:14px auto 0;font:400 clamp(14px,1.16vw,17px)/1.55 Funnel Display,sans-serif}.svx .svx-ncta-btn{color:#fff;letter-spacing:.01em;background:linear-gradient(93.53deg,#141a42 14.58%,#6577a4 110.19%);border-radius:8.35626px;justify-content:center;align-items:center;height:46px;margin-top:clamp(22px,2.4vw,30px);padding:0 30px;font:600 14px/1 Funnel Display,sans-serif;text-decoration:none;transition:filter .2s,transform .12s;display:inline-flex;box-shadow:0 12px 26px -16px #141a42d9}.svx .svx-ncta-btn:hover{filter:brightness(1.08);color:#fff}.svx .svx-ncta-btn:active{transform:translateY(1px)}@media (width<=600px){.svx .svx-ncta-btn{height:44px;padding:0 24px;font-size:13.5px}}.svx .svx-al-r .svx-sm{margin-top:28px!important}.svx .svx-btn.svx-g{color:#dce1ff;background:linear-gradient(90deg,#161b47 0%,#56628f 100%);border:0;align-self:flex-start;font-weight:500;transition:filter .15s,transform .15s;box-shadow:0 8px 18px -10px #161b478c}.svx .svx-btn.svx-g:hover{color:#fff;filter:brightness(1.12);background:linear-gradient(90deg,#161b47 0%,#56628f 100%);transform:translateY(-1px)}.svx .svx-btn.svx-g svg{transition:transform .15s}.svx .svx-btn.svx-g:hover svg{transform:translate(2px)}.svx .svx-as4 .svx-card{padding:24px 20px!important}@media (width<=760px){.svx .svx-ow .svx-h2{font-size:30px!important}}</style>
+<div class="svx"><section class="svx-herobg" style="padding:72px 0 88px"><div class="svx-w"><div class="svx-split" style="gap:56px"><div class="svx-stack" style="gap:22px"><span class="svx-eb">Industries</span><h1 class="svx-h1s">AI Dimension for <span class="svx-hl">Financial Services</span></h1><p class="svx-lead">Back-office, IT and security operations run in your environment, with the audit trail examiners ask for.</p><div class="svx-row" style="gap:12px"><a class="svx-btn" href="/book-an-roi-workshop/">Book an ROI workshop</a><a class="svx-btn svx-o" href="https://www.supervity.ai/case-study">Read customer stories</a></div><div class="svx-row" style="gap:8px"><span class="svx-chip"><i style="background:#4F5FE0;border-radius:50%"></i>Sovereign industry</span><span class="svx-chip">Air-gapped or SaaS at the same price</span></div></div><div><div style="max-width:470px;margin:0 auto"><img src="http://localhost:8000/assets/img/ind-finance.svg" alt="Financial Services" loading="lazy" style="width:100%;height:auto;display:block"></div></div></div></div></section><section class="svx-sec svx-bg-w"><div class="svx-w"><div class="svx-split" style="gap:64px;align-items:start"><div class="svx-stack" style="gap:18px"><span class="svx-eb">The operating problem</span><h2 class="svx-h2">Compliance cost rises with the volume of checks</h2><p class="svx-txt">Financial crime compliance alone costs institutions in the United States and Canada about $61 billion a year, and the cost rose for 99% of institutions in the latest LexisNexis study. US banking regulators also expect banks to manage the risk of third-party relationships, including technology providers, under their 2023 interagency guidance. AI that runs these operations needs to lower the cost per check and leave controls an examiner can follow.</p></div><div class="svx-g2" style="gap:16px"><div class="svx-card" style="padding:26px"><div class="svx-stat" style="">$61B</div><p class="svx-txt" style="margin-top:10px;">annual cost of financial crime compliance for institutions in the United States and Canada</p><p class="svx-sm" style="margin-top:12px;font-size:12px;color:#8A90A2">LexisNexis Risk Solutions, True Cost of Financial Crime Compliance Study, 2024</p></div><div class="svx-card" style="padding:26px"><div class="svx-stat" style="">99%</div><p class="svx-txt" style="margin-top:10px;">of those institutions reported a rise in financial crime compliance costs</p><p class="svx-sm" style="margin-top:12px;font-size:12px;color:#8A90A2">LexisNexis Risk Solutions, True Cost of Financial Crime Compliance Study, 2024</p></div></div></div></div></section><section class="svx-sec"><div class="svx-w"><div class="svx-stack" style="gap:18px;max-width:760px;"><div><span class="svx-eb">What changes</span></div><h2 class="svx-h2">Where AI Specialists take the volume in financial services</h2><p class="svx-lead">Your team keeps the decisions, the exceptions and the rules.</p></div><div style="margin-top:40px"><div class="svx-tw"><table class="svx-t"><thead><tr><th scope="col" style="width:26%">Work</th><th scope="col" style="width:34%">Today</th><th scope="col" style="width:40%" class="svx-us">With the AI Dimension</th></tr></thead><tbody><tr><th scope="row">Reconciliations and breaks</th><td>Investigated in spreadsheets at day end</td><td class="svx-us">Matched as transactions post, with breaks sent to operations with the evidence</td></tr><tr><th scope="row">Vendor and outsourcing oversight</th><td>Reviews and evidence collected once a year</td><td class="svx-us">Contracts, attestations and incidents tracked against your third-party risk rules</td></tr><tr><th scope="row">Access requests</th><td>Handled by IT staff, with access reviews done in batches</td><td class="svx-us">Resolved by AI Specialists under segregation-of-duties rules</td></tr><tr><th scope="row">Security alerts</th><td>Triaged by analysts</td><td class="svx-us">Triaged by AI Specialists, with confirmed incidents escalated to the security team</td></tr></tbody></table></div></div></div></section><section class="svx-sec svx-bg-w"><div class="svx-w"><div class="svx-split" style="gap:64px;align-items:start"><div class="svx-stack" style="gap:18px"><span class="svx-eb">Owned AI</span><h2 class="svx-h2">Why owned AI matters in financial services</h2><p class="svx-txt">Banks, exchanges and development finance institutions work under data residency, model risk and outsourcing rules. With the AI Dimension running in your environment, customer data and model use stay under your controls, and examiners get an audit trail of AI actions.</p><a class="svx-lk" href="/why-owned-ai/">Why owned AI <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="svx-card" style="padding:30px"><div class="svx-stack" style="gap:16px"><div class="svx-h4">Where it can run</div><div class="svx-stack" style="gap:12px"><div class="svx-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FA971" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="svx-txt" style="color:#3A4152">Air-gapped on premises, with no outbound connection</span></div><div class="svx-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FA971" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="svx-txt" style="color:#3A4152">Your private cloud account, keys and network rules</span></div><div class="svx-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FA971" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="svx-txt" style="color:#3A4152">A sovereign cloud region that meets your residency rules</span></div><div class="svx-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FA971" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="svx-txt" style="color:#3A4152">Supervity SaaS, with the same outcome pricing</span></div></div></div></div></div></div></section><section class="svx-sec"><div class="svx-w"><div class="svx-stack" style="gap:18px;max-width:820px;"><div><span class="svx-eb">Department solutions</span></div><h2 class="svx-h2">Where financial services customers start</h2><p class="svx-lead">These departments carry the most volume and the clearest rules in this industry. They share one Auto Graph, so a department added later starts from what the earlier ones learned.</p></div><div class="svx-g4" style="margin-top:44px"><a class="svx-card" href="/products/it/" style="padding:0;overflow:hidden"><div class="svx-tile svx-s"><img src="http://localhost:8000/assets/img/dept-it.svg" alt="IT" loading="lazy"></div><div class="svx-stack" style="gap:6px;padding:20px 22px 24px"><span class="svx-kick" style="font-size:13px">AI Dimension for</span><h3 class="svx-h4" style="font-size:18px">IT</h3><p class="svx-sm">Service desk, assets, security alerts and network operations</p></div></a><a class="svx-card" href="/products/finance/" style="padding:0;overflow:hidden"><div class="svx-tile svx-s"><img src="http://localhost:8000/assets/img/dept-finance.svg" alt="Finance" loading="lazy"></div><div class="svx-stack" style="gap:6px;padding:20px 22px 24px"><span class="svx-kick" style="font-size:13px">AI Dimension for</span><h3 class="svx-h4" style="font-size:18px">Finance</h3><p class="svx-sm">Reconciliations, close tasks, treasury, FP&amp;A and tax</p></div></a><a class="svx-card" href="/products/procure-to-pay/" style="padding:0;overflow:hidden"><div class="svx-tile svx-s"><img src="http://localhost:8000/assets/img/dept-p2p.svg" alt="Procure-to-Pay" loading="lazy"></div><div class="svx-stack" style="gap:6px;padding:20px 22px 24px"><span class="svx-kick" style="font-size:13px">AI Dimension for</span><h3 class="svx-h4" style="font-size:18px">Procure-to-Pay</h3><p class="svx-sm">Sourcing, vendor onboarding, invoices and payment runs</p></div></a><a class="svx-card" href="/products/hr/" style="padding:0;overflow:hidden"><div class="svx-tile svx-s"><img src="http://localhost:8000/assets/img/dept-hr.svg" alt="HR" loading="lazy"></div><div class="svx-stack" style="gap:6px;padding:20px 22px 24px"><span class="svx-kick" style="font-size:13px">AI Dimension for</span><h3 class="svx-h4" style="font-size:18px">HR</h3><p class="svx-sm">Screening, scheduling, onboarding and the HR helpdesk</p></div></a></div></div></section><section class="svx-sec svx-bg-w"><div class="svx-w"><div class="svx-stack" style="gap:18px;max-width:820px"><div class="svx-stack" style="gap:18px"><span class="svx-eb">Industry ontology</span><h2 class="svx-h2">The Auto Graph for financial services</h2><p class="svx-txt">An industry ontology pack gives the Auto Graph a starting model of how financial services runs. Variations specific to your operation are learned on the job and held in draft until someone approves them.</p><div class="svx-stack" style="gap:12px"><div class="svx-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FA971" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="svx-txt" style="color:#3A4152">Customers, accounts and KYC cases</span></div><div class="svx-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FA971" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="svx-txt" style="color:#3A4152">Vendors and outsourcing arrangements</span></div><div class="svx-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FA971" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="svx-txt" style="color:#3A4152">Controls, incidents and audit findings</span></div><div class="svx-row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FA971" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="svx-txt" style="color:#3A4152">Reconciliations and regulatory reports</span></div></div></div></div></div></section><section class="svx-ncta" aria-labelledby="ncta-h"><video class="svx-ncta-video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1" preload="metadata" poster="http://localhost:8000/assets/img/cta-bg-poster.webp"><source src="http://localhost:8000/assets/video/cta-bg.mp4" type="video/mp4"></video><div class="svx-ncta-in"><h2 id="ncta-h">Bring your volumes.<br>Leave with the business case.</h2><p>One session sizes your first department: what it saves, what it costs and the 6-month ROI Assurance milestone.</p><a class="svx-ncta-btn" href="/book-an-roi-workshop/">Book An ROI Workshop</a></div></section></div>
+<!-- Supervity footer — single-file embed for Webflow, reusable across pages.
+     Create one Webflow component and drop this Code Embed inside it.
+     Contains style + markup; no scripts, no external CSS, no dependencies.
+     Logo, fonts: cdn.jsdelivr.net. Links are root-absolute. -->
+<style>
+/* ==========================================================================
+   Supervity footer — dark band, logo + 5 link columns + legal row
+
+   Self-contained: every rule is scoped under .svft so it can be dropped into
+   Webflow without touching existing styles. Fonts and the logo load from
+   cdn.jsdelivr.net.
+   ========================================================================== */
+
+@font-face{font-family:'Geologica';font-style:normal;font-weight:400;font-display:swap;
+  src:url(http://localhost:8000/assets/fonts/geologica-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:500;font-display:swap;
+  src:url(http://localhost:8000/assets/fonts/geologica-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:600;font-display:swap;
+  src:url(http://localhost:8000/assets/fonts/geologica-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Geologica';font-style:normal;font-weight:700;font-display:swap;
+  src:url(http://localhost:8000/assets/fonts/geologica-latin-700-normal.woff2) format('woff2')}
+
+.svft{background:#141A42;color:#FFFFFF;position:relative;overflow:hidden;
+  font-family:'Geologica',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;padding:80px 0 36px;box-sizing:border-box}
+.svft *,.svft *::before,.svft *::after{box-sizing:border-box}
+
+.svft-w{max-width:1240px;margin:0 auto;padding:0 40px}
+.svft-grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr));gap:32px}
+
+.svft-stack{display:flex;flex-direction:column}
+.svft-brand{gap:18px}
+.svft-logo{height:28px;width:auto;max-width:none;display:block;flex:none;align-self:flex-start}
+.svft-blurb{font-size:14px;line-height:1.55;margin:0;color:rgba(255,255,255,.62);max-width:240px}
+
+.svft-col{gap:10px}
+.svft-h{font-weight:600;font-size:14px;color:#FFFFFF;margin-bottom:4px}
+.svft-col a{color:rgba(255,255,255,.66);font-size:14px;line-height:1.55;
+  text-decoration:none;transition:color .16s ease}
+.svft-col a:hover,.svft-col a:focus-visible{color:#FFFFFF}
+
+.svft-legal{border-top:1px solid rgba(255,255,255,.14);margin-top:56px;padding-top:24px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  font-size:13px;color:rgba(255,255,255,.56)}
+
+@media (max-width:1024px){
+  .svft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .svft{padding:56px 0 28px}
+  .svft-w{padding:0 20px}
+  .svft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .svft-legal{margin-top:36px}
+}
+</style>
+<footer class="svft" aria-label="Footer"><div class="svft-w"><div class="svft-grid"><div class="svft-stack svft-brand"><img class="svft-logo" src="http://localhost:8000/assets/img/supervity-logo-white.png" alt="Supervity" width="106" height="28" loading="lazy"><p class="svft-blurb">Supervity AI Dimension, the self-improving AI twin that runs enterprise operations. Headquartered in San Jose, California.</p></div><div class="svft-stack svft-col"><div class="svft-h">AI Dimension</div><a href="/ai-dimension/">Overview</a><a href="/ai-dimension/auto-graph/">The Auto Graph</a><a href="/integrations/">Works with</a><a href="/developers/">Developers</a></div><div class="svft-stack svft-col"><div class="svft-h">Products</div><a href="/products/">Sovereign Auto Apps</a><a href="/products/order-to-cash/">AI Dimension for Order-to-Cash</a><a href="/products/procure-to-pay/">AI Dimension for Procure-to-Pay</a><a href="/products/supply-chain/">AI Dimension for Supply Chain</a><a href="/products/finance/">AI Dimension for Finance</a><a href="/products/hr/">AI Dimension for HR</a><a href="/products/it/">AI Dimension for IT</a><a href="/products/auto-code-factory/">Auto Code</a></div><div class="svft-stack svft-col"><div class="svft-h">Industries</div><a href="/industries/defense-government/">Defense and Government</a><a href="/industries/energy-utilities/">Energy and Utilities</a><a href="/industries/financial-services/">Financial Services</a><a href="/industries/manufacturing/">Manufacturing</a><a href="/industries/pharma-life-sciences/">Pharma and Life Sciences</a><a href="/industries/building-materials/">Building Materials</a><a href="/industries/consumer-goods-retail/">Consumer Goods and Retail</a><a href="/industries/real-estate-infrastructure/">Real Estate and Infrastructure</a></div><div class="svft-stack svft-col"><div class="svft-h">Why Supervity</div><a href="/why-owned-ai/">Why owned AI</a><a href="/compare/">Compare</a><a href="/autopilot-delivery-program/">AutoPilot</a><a href="/leaders/">Leaders</a><a href="/customers/">Customers</a><a href="/pricing/">Pricing</a></div><div class="svft-stack svft-col"><div class="svft-h">Company</div><a href="/about/">About</a><a href="https://www.supervity.ai/careers">Careers</a><a href="/about/#news">Newsroom</a><a href="/manifesto/">Manifesto</a><a href="/resources/">Resources</a><a href="/trust-center/">Trust Center</a></div></div><div class="svft-legal"><span>&#169; 2026 Digitamize, Inc. All rights reserved.</span><span>SOC 1 Type II &middot; SOC 2 Type II &middot; ISO 27001</span></div></div></footer>
+</body></html>
