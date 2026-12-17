@@ -173,20 +173,9 @@
     var BURGER_OPEN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     var BURGER_CLOSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
-    // every page gets a visible Close control inside the drawer, injected once
-    if (mobDrawer && !mobClose) {
-      var head = document.createElement('div');
-      head.className = 'svnb-mob-head';
-      mobClose = document.createElement('button');
-      mobClose.type = 'button';
-      mobClose.className = 'svnb-mob-close';
-      mobClose.setAttribute('data-svnb-mob-close', '');
-      mobClose.setAttribute('aria-label', 'Close menu');
-      mobClose.innerHTML =
-        BURGER_CLOSE + '<span>Close</span>';
-      head.appendChild(mobClose);
-      mobDrawer.insertBefore(head, mobDrawer.firstChild);
-    }
+    // The bar (with the burger, which becomes an X while the drawer is open)
+    // stays above the drawer, so it is the single close control: no second
+    // "Close" row is injected inside the drawer.
     if (mobClose) {
       mobClose.addEventListener('click', function () {
         setMobile(false);

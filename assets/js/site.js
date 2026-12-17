@@ -35,6 +35,19 @@
       if (p.getAttribute('data-tab') === key) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
     });
   }
+  // a link can open a specific tab, e.g. /leaders/#cfo: any hash that matches a
+  // tab's data-tab selects it (and the matching panel) on load
+  function applyTabHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    document.querySelectorAll('[data-tab-group]').forEach(function (b) {
+      if (b.getAttribute('data-tab') === h) {
+        selectTab(b.getAttribute('data-tab-group'), h);
+      }
+    });
+  }
+  applyTabHash();
+  window.addEventListener('hashchange', applyTabHash);
   document.querySelectorAll('[data-tab-group]').forEach(function (b) {
     if (!b.classList.contains('on')) b.setAttribute('tabindex', '-1');
     b.addEventListener('click', function () {

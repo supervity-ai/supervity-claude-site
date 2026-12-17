@@ -349,9 +349,15 @@
   padding: 14px 20px;
   text-align: left;
   color: var(--svnb-ink-strong);
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 400;
   border-bottom: 1px solid var(--svnb-line-2);
+}
+/* the plain links (Customers, Pricing) sit between the accordion buttons, so
+   they must read at exactly the same size and weight as the buttons */
+.svnb .svnb-mob-link {
+  font-size: 16px;
+  font-weight: 400;
 }
 .svnb-mob-btn .svnb-caret { width: 14px; height: 14px; }
 .svnb-mob-btn[aria-expanded='true'] .svnb-caret { transform: rotate(180deg); }
