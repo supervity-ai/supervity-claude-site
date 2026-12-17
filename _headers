@@ -1,0 +1,12 @@
+cd /home/user/supervity-claude-site
+rmdir _headers
+
+cat << 'EOF' > _headers
+/embed/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Access-Control-Allow-Origin: *
+
+/assets/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Access-Control-Allow-Origin: *
+EOF
