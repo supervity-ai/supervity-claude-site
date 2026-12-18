@@ -77,7 +77,11 @@
 .svnb *::before,
 .svnb *::after { box-sizing: border-box; }
 .svnb a { text-decoration: none; color: inherit; }
-.svnb button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+/* NB: the font reset lives in :where() so it keeps UA-level weight and never
+   outranks .svnb-item / .svnb-mob-btn (it used to reset the dropdown
+   buttons to the page's 14px while the plain links stayed 15px). */
+.svnb :where(button) { font: inherit; }
+.svnb button { color: inherit; background: none; border: 0; cursor: pointer; }
 .svnb svg { display: block; }
 .svnb :focus-visible { outline: 2px solid var(--svnb-accent); outline-offset: 2px; border-radius: 6px; }
 
@@ -617,7 +621,6 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
             <a href="https://www.supervity.ai/events">Events</a>
             <a href="https://www.supervity.ai/autopilot-hackathons">Hackathons</a>
             <a href="https://www.supervity.ai/ai-bootcamp">AI Bootcamp</a>
-            <a href="https://www.supervity.ai/news">News</a>
             <a href="https://www.supervity.ai/podcasts">Podcast</a>
             <a href="https://www.supervity.ai/case-study">Case Study</a>
             <a href="https://www.supervity.ai/whitepapers">Whitepaper</a>
@@ -629,7 +632,7 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
           <div class="svnb-list">
             <a href="/about/">About</a>
             <a href="https://www.supervity.ai/careers">Careers</a>
-            <a href="/about/#news">Newsroom</a>
+            <a href="https://www.supervity.ai/news">Newsroom</a>
           </div>
         </div>
         <div class="svnb-col">
@@ -715,7 +718,6 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
       <a href="https://www.supervity.ai/events">Events</a>
       <a href="https://www.supervity.ai/autopilot-hackathons">Hackathons</a>
       <a href="https://www.supervity.ai/ai-bootcamp">AI Bootcamp</a>
-      <a href="https://www.supervity.ai/news">News</a>
       <a href="https://www.supervity.ai/podcasts">Podcast</a>
       <a href="https://www.supervity.ai/case-study">Case Study</a>
       <a href="https://www.supervity.ai/whitepapers">Whitepaper</a>
@@ -723,7 +725,7 @@ html.svnb-lock, html.svnb-lock body { overflow: hidden; }
       <p class="svnb-mob-gl">Company</p>
       <a href="/about/">About</a>
       <a href="https://www.supervity.ai/careers">Careers</a>
-      <a href="/about/#news">Newsroom</a>
+      <a href="https://www.supervity.ai/news">Newsroom</a>
     </div>
 
     <a class="svnb-mob-cta" href="/roi-workshop/">Book an ROI workshop</a>

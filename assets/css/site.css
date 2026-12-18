@@ -274,6 +274,7 @@ img{max-width:100%}
           600 44px/1.05 "Funnel Display",
           sans-serif;
         letter-spacing: -0.025em;
+        color: var(--ink);
       }
       .rb-sub {
         margin: 10px 0 0;
@@ -538,34 +539,6 @@ img{max-width:100%}
         outline-offset: 2px;
       }
 
-      .rb-cred {
-        display: flex;
-        align-items: center;
-        gap: 8px 26px;
-        flex-wrap: wrap;
-        margin-top: 14px;
-        padding-top: 12px;
-        border-top: 1px solid #e4e8ef;
-        font:
-          400 12.5px Geologica,
-          sans-serif;
-        color: #56637a;
-      }
-      .rb-cred strong {
-        margin-right: 5px;
-        font:
-          600 20px "Funnel Display",
-          sans-serif;
-        color: var(--ink);
-      }
-      .rb-note {
-        margin: 8px 0 0;
-        font:
-          400 10.5px/1.5 Geologica,
-          sans-serif;
-        color: #69778b;
-      }
-
       /* narrow screens: every block shows everything, one under another */
       @media (max-width: 999px) {
         .rb {
@@ -652,7 +625,7 @@ img{max-width:100%}
    from home-new's .next-cta): light, centred, video-backed. Scoped under .ncta.
    Replaces the earlier dark-band .sv-vid treatment. */
 .ncta{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,7vw,104px) 0 clamp(52px,6.4vw,92px);background:#eef1fb}
-.ncta-video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:.4;pointer-events:none}
+.ncta-video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:.26;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.ncta-video{display:none}}
 .ncta::before{content:"";position:absolute;inset:0;z-index:-2;background:
   radial-gradient(62% 120% at 8% 0%,#e1e8fd 0%,rgba(225,232,253,0) 66%),
