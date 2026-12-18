@@ -274,7 +274,10 @@ img{max-width:100%}
           600 44px/1.05 "Funnel Display",
           sans-serif;
         letter-spacing: -0.025em;
-        color: var(--ink);
+        /* literal ink, not var(--ink): the heading must never inherit its
+           colour from the page body (Webflow's h2 is white, so an inherited
+           ink made the heading invisible on the white block) */
+        color: #141a42;
       }
       .rb-sub {
         margin: 10px 0 0;

@@ -1,6 +1,11 @@
 /* ---------- book-a-demo page: ported from supervity-final-site-extra-pages-changes
    (book-a-demo.html). Every rule is scoped under .bkd so nothing leaks into
    site.css or the shared navbar. */
+/* the source page leaned on a universal `*,*::before,*::after{margin:0;padding:0}`
+   reset; our site has no such reset, so the UA sheet's 40px ul padding and 1em
+   heading margins leak back in (the list bullets sat 40px in from the text
+   column). Put the reset back, scoped to .bkd. */
+.bkd *,.bkd *::before,.bkd *::after{box-sizing:border-box;margin:0;padding:0}
 .bkd{--bg: #ffffff;
         --navy: #141a42;
         --black: #04060a;
